@@ -158,7 +158,7 @@
     <section class="informative" id="conformance-testing-results">
       <h2> Conformance Testing Results </h2>
       <p>
-        These tests were run on <time>29 November 2026 at 5:06 am UTC</time>
+        These tests were run on <time>30 November 2026 at 3:35 pm UTC</time>
       </p>
       <section class="informative" id="Key">
         <h3>Key</h3>
@@ -1228,19 +1228,44 @@
                     </div>
                   </td>
               </tr>
-              <tr class="at-risk">
+              <tr class="confirmed">
                 <!--This is the name of the test-->
                 <td class="subtest">
                     <a href="https://w3c.github.io/did-resolution/#bindings-https">NOT_FOUND error MUST map to HTTP status 404</a>
                 </td>
                 <!--These contain if the test passed, failed, or was skipped-->
-                  <td class="pending not-optional highlight-on-hover text-center" data-state="pending">
+                  <td class="failed not-optional highlight-on-hover text-center" data-state="failed">
                     <div class="cell-result">
-                      <div class= "highlight-on-hover">🚫</div>
+                      <div class= "highlight-on-hover">❌</div>
                       <div class="relative-pos">
-                        <span class="err hide">Test skipped.</span>
+                        <details class="err hide">
+                          <summary>did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected 500 to equal 404</summary>
+                          <pre>Error: did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected 500 to equal 404
+                          at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
+                          at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:199:11)</pre>
+                        </details>
                       </div>
                     </div>
+                    <!-- the result for each DID method, swapped in by the filter -->
+                    <template data-method="">
+                      <div class= "highlight-on-hover">❌</div>
+                      <div class="relative-pos">
+                        <details class="err hide">
+                          <summary>did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected 500 to equal 404</summary>
+                          <pre>Error: did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected 500 to equal 404
+                          at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
+                          at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:199:11)</pre>
+                        </details>
+                      </div>
+                    </template>
+                    <template data-method="did:btcr2" data-state="failed">
+                      <div class= "highlight-on-hover">❌</div>
+                      <div class="relative-pos">
+                        <span class="err hide">did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected 500 to equal 404</span>
+                      </div>
+                    </template>
                   </td>
                   <td class="failed not-optional highlight-on-hover text-center" data-state="failed">
                     <div class="cell-result">
@@ -1279,13 +1304,23 @@
                       </div>
                     </template>
                   </td>
-                  <td class="pending not-optional highlight-on-hover text-center" data-state="pending">
+                  <td class="passed not-optional highlight-on-hover text-center" data-state="passed">
                     <div class="cell-result">
-                      <div class= "highlight-on-hover">🚫</div>
+                      <div class= "highlight-on-hover">✓</div>
                       <div class="relative-pos">
-                        <span class="err hide">Test skipped.</span>
                       </div>
                     </div>
+                    <!-- the result for each DID method, swapped in by the filter -->
+                    <template data-method="">
+                      <div class= "highlight-on-hover">✓</div>
+                      <div class="relative-pos">
+                      </div>
+                    </template>
+                    <template data-method="did:btcr2" data-state="passed">
+                      <div class= "highlight-on-hover">✓</div>
+                      <div class="relative-pos">
+                      </div>
+                    </template>
                   </td>
                   <td class="passed not-optional highlight-on-hover text-center" data-state="passed">
                     <div class="cell-result">
@@ -2433,19 +2468,44 @@
                     </div>
                   </td>
               </tr>
-              <tr class="at-risk">
+              <tr class="confirmed">
                 <!--This is the name of the test-->
                 <td class="subtest">
                     <a href="https://w3c.github.io/did-resolution/#types:~:text&#x3D;does%20not%20exist%2C%20return%20the%20following%20result%3A">If the DID does not exist, produces a NOT_FOUND error and conformant resolution result</a>
                 </td>
                 <!--These contain if the test passed, failed, or was skipped-->
-                  <td class="pending not-optional highlight-on-hover text-center" data-state="pending">
+                  <td class="failed not-optional highlight-on-hover text-center" data-state="failed">
                     <div class="cell-result">
-                      <div class= "highlight-on-hover">🚫</div>
+                      <div class= "highlight-on-hover">❌</div>
                       <div class="relative-pos">
-                        <span class="err hide">Test skipped.</span>
+                        <details class="err hide">
+                          <summary>did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: didResolutionMetadata must be an object: expected undefined to be an object</summary>
+                          <pre>Error: did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: didResolutionMetadata must be an object: expected undefined to be an object
+                          at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
+                          at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/4-did-resolution.js:179:11)</pre>
+                        </details>
                       </div>
                     </div>
+                    <!-- the result for each DID method, swapped in by the filter -->
+                    <template data-method="">
+                      <div class= "highlight-on-hover">❌</div>
+                      <div class="relative-pos">
+                        <details class="err hide">
+                          <summary>did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: didResolutionMetadata must be an object: expected undefined to be an object</summary>
+                          <pre>Error: did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: didResolutionMetadata must be an object: expected undefined to be an object
+                          at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
+                          at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/4-did-resolution.js:179:11)</pre>
+                        </details>
+                      </div>
+                    </template>
+                    <template data-method="did:btcr2" data-state="failed">
+                      <div class= "highlight-on-hover">❌</div>
+                      <div class="relative-pos">
+                        <span class="err hide">did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: didResolutionMetadata must be an object: expected undefined to be an object</span>
+                      </div>
+                    </template>
                   </td>
                   <td class="failed not-optional highlight-on-hover text-center" data-state="failed">
                     <div class="cell-result">
@@ -2484,13 +2544,23 @@
                       </div>
                     </template>
                   </td>
-                  <td class="pending not-optional highlight-on-hover text-center" data-state="pending">
+                  <td class="passed not-optional highlight-on-hover text-center" data-state="passed">
                     <div class="cell-result">
-                      <div class= "highlight-on-hover">🚫</div>
+                      <div class= "highlight-on-hover">✓</div>
                       <div class="relative-pos">
-                        <span class="err hide">Test skipped.</span>
                       </div>
                     </div>
+                    <!-- the result for each DID method, swapped in by the filter -->
+                    <template data-method="">
+                      <div class= "highlight-on-hover">✓</div>
+                      <div class="relative-pos">
+                      </div>
+                    </template>
+                    <template data-method="did:btcr2" data-state="passed">
+                      <div class= "highlight-on-hover">✓</div>
+                      <div class="relative-pos">
+                      </div>
+                    </template>
                   </td>
                   <td class="passed not-optional highlight-on-hover text-center" data-state="passed">
                     <div class="cell-result">
@@ -2701,20 +2771,6 @@
               <tr class="at-risk">
                 <!--This is the name of the test-->
                 <td class="subtest">
-                    <a href="https://w3c.github.io/did-resolution/#bindings-https">NOT_FOUND error MUST map to HTTP status 404</a>
-                </td>
-                <!--These contain if the test passed, failed, or was skipped-->
-                  <td class="failed not-optional highlight-on-hover text-center" data-state="failed">
-                    <div class="cell-result">
-                      <div class= "highlight-on-hover">❌</div>
-                      <div class="relative-pos">
-                      </div>
-                    </div>
-                  </td>
-              </tr>
-              <tr class="at-risk">
-                <!--This is the name of the test-->
-                <td class="subtest">
                     <a href="https://w3c.github.io/did-resolution/#bindings-https">If deactivated metadata property is true, HTTP response status MUST be 410</a>
                 </td>
                 <!--These contain if the test passed, failed, or was skipped-->
@@ -2730,20 +2786,6 @@
                 <!--This is the name of the test-->
                 <td class="subtest">
                     <a href="https://w3c.github.io/did-resolution/#types:~:text&#x3D;are%20valid.%20If%20not%2C%20the%20DID%20resolver%20MUST%20return%20the%20following%20result%3A">If the resolution options are invalid, produces an INVALID_OPTIONS (or FEATURE_NOT_SUPPORTED) error and conformant resolution result</a>
-                </td>
-                <!--These contain if the test passed, failed, or was skipped-->
-                  <td class="failed not-optional highlight-on-hover text-center" data-state="failed">
-                    <div class="cell-result">
-                      <div class= "highlight-on-hover">❌</div>
-                      <div class="relative-pos">
-                      </div>
-                    </div>
-                  </td>
-              </tr>
-              <tr class="at-risk">
-                <!--This is the name of the test-->
-                <td class="subtest">
-                    <a href="https://w3c.github.io/did-resolution/#types:~:text&#x3D;does%20not%20exist%2C%20return%20the%20following%20result%3A">If the DID does not exist, produces a NOT_FOUND error and conformant resolution result</a>
                 </td>
                 <!--These contain if the test passed, failed, or was skipped-->
                   <td class="failed not-optional highlight-on-hover text-center" data-state="failed">
