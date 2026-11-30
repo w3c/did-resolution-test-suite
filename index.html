@@ -158,7 +158,7 @@
     <section class="informative" id="conformance-testing-results">
       <h2> Conformance Testing Results </h2>
       <p>
-        These tests were run on <time>30 November 2026 at 3:35 pm UTC</time>
+        These tests were run on <time>30 November 2026 at 3:38 pm UTC</time>
       </p>
       <section class="informative" id="Key">
         <h3>Key</h3>
@@ -943,6 +943,24 @@
                       </div>
                     </template>
                   </td>
+                  <td class="passed not-optional highlight-on-hover text-center" data-state="passed">
+                    <div class="cell-result">
+                      <div class= "highlight-on-hover">✓</div>
+                      <div class="relative-pos">
+                      </div>
+                    </div>
+                    <!-- the result for each DID method, swapped in by the filter -->
+                    <template data-method="">
+                      <div class= "highlight-on-hover">✓</div>
+                      <div class="relative-pos">
+                      </div>
+                    </template>
+                    <template data-method="did:btcr2" data-state="passed">
+                      <div class= "highlight-on-hover">✓</div>
+                      <div class="relative-pos">
+                      </div>
+                    </template>
+                  </td>
                   <td class="pending not-optional highlight-on-hover text-center" data-state="pending">
                     <div class="cell-result">
                       <div class= "highlight-on-hover">🚫</div>
@@ -957,26 +975,8 @@
                         <span class="err hide">Test skipped.</span>
                       </div>
                     </template>
-                    <template data-method="did:btcr2" data-state="pending">
+                    <template data-method="did:iden3" data-state="pending">
                       <div class= "highlight-on-hover">🚫</div>
-                      <div class="relative-pos">
-                      </div>
-                    </template>
-                  </td>
-                  <td class="passed not-optional highlight-on-hover text-center" data-state="passed">
-                    <div class="cell-result">
-                      <div class= "highlight-on-hover">✓</div>
-                      <div class="relative-pos">
-                      </div>
-                    </div>
-                    <!-- the result for each DID method, swapped in by the filter -->
-                    <template data-method="">
-                      <div class= "highlight-on-hover">✓</div>
-                      <div class="relative-pos">
-                      </div>
-                    </template>
-                    <template data-method="did:iden3" data-state="passed">
-                      <div class= "highlight-on-hover">✓</div>
                       <div class="relative-pos">
                       </div>
                     </template>
@@ -997,7 +997,7 @@
                           <pre>Error: did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected false to be true
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:159:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:160:11)</pre>
                         </details>
                       </div>
                     </div>
@@ -1010,7 +1010,7 @@
                           <pre>Error: did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected false to be true
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:159:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:160:11)</pre>
                         </details>
                       </div>
                     </template>
@@ -1042,7 +1042,7 @@
                       did:cheqd:mainnet:8c5ed308-8695-41fe-9750-4c5b2a714cff: expected false to be true
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:159:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:160:11)</pre>
                         </details>
                       </div>
                     </div>
@@ -1057,7 +1057,7 @@
                       did:cheqd:mainnet:8c5ed308-8695-41fe-9750-4c5b2a714cff: expected false to be true
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:159:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:160:11)</pre>
                         </details>
                       </div>
                     </template>
@@ -1125,7 +1125,7 @@
                         <details class="err hide">
                           <summary>expected 406 to equal 400</summary>
                           <pre>AssertionError: expected 406 to equal 400
-                          at Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:179:28)
+                          at Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:180:28)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)</pre>
                         </details>
                       </div>
@@ -1166,7 +1166,7 @@
                         <details class="err hide">
                           <summary>expected 406 to equal 400</summary>
                           <pre>AssertionError: expected 406 to equal 400
-                          at Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:179:28)
+                          at Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:180:28)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)</pre>
                         </details>
                       </div>
@@ -1207,7 +1207,7 @@
                         <details class="err hide">
                           <summary>expected 406 to equal 501</summary>
                           <pre>AssertionError: expected 406 to equal 501
-                          at Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:191:26)
+                          at Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:192:26)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)</pre>
                         </details>
                       </div>
@@ -1243,7 +1243,7 @@
                           <pre>Error: did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected 500 to equal 404
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:199:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:200:11)</pre>
                         </details>
                       </div>
                     </div>
@@ -1256,7 +1256,7 @@
                           <pre>Error: did:btcr2:k1qqphzydl2apenfzenkm8lcs4cnxz4nryeetpvhqwlgs6k0ul8p95u8q5tzlsv: expected 500 to equal 404
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:199:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:200:11)</pre>
                         </details>
                       </div>
                     </template>
@@ -1278,7 +1278,7 @@
                       did:cheqd:mainnet:8c5ed308-8695-41fe-9750-4c5b2a714cf: expected 406 to equal 404
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:199:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:200:11)</pre>
                         </details>
                       </div>
                     </div>
@@ -1293,7 +1293,7 @@
                       did:cheqd:mainnet:8c5ed308-8695-41fe-9750-4c5b2a714cf: expected 406 to equal 404
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:199:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:200:11)</pre>
                         </details>
                       </div>
                     </template>
@@ -1364,7 +1364,7 @@
                           <pre>Error: did:cheqd:testnet:4fb1cf4e-55bc-41d7-916a-14fad0c5ed77: expected 406 to equal 410
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:216:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:217:11)</pre>
                         </details>
                       </div>
                     </div>
@@ -1377,7 +1377,7 @@
                           <pre>Error: did:cheqd:testnet:4fb1cf4e-55bc-41d7-916a-14fad0c5ed77: expected 406 to equal 410
                           at forEachTestCase (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/helpers.js:59:11)
                           at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
-                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:216:11)</pre>
+                          at async Context.&lt;anonymous&gt; (file:///home/runner/work/did-resolution-test-suite/did-resolution-test-suite/tests/10-bindings.js:217:11)</pre>
                         </details>
                       </div>
                     </template>
