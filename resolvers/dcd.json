@@ -1,7 +1,7 @@
 {
   "name": "Digital Contract Design",
   "implementation": "BTCR2 Rust Resolver",
-  "endpoint": "https://143-198-140-182.sslip.io/1.0/identifiers",
+  "endpoint": "https://rust.resolver.btcr2.dev/1.0/identifiers",
   "supportedDidMethods": [
     "did:btcr2"
   ]
