@@ -130,11 +130,7 @@ word. The module has two exports:
 - Only `MUST` statements are meant to be tested. `SHOULD` and `MAY`
   statements are listed but not tested.
 
-[`docs/normative-statements.md`](docs/normative-statements.md) shows the same
-list as one table per section, with the existing test that covers each
-statement, or "none".
-
-When the specification changes, update both files from the new version. Keep
+When the specification changes, update the file from the new version. Keep
 each sentence exactly as the spec writes it. Where a sentence only makes sense
 with the one before it, such as "If not, the DID resolver MUST return the
 following result:" in an algorithm step, join the two sentences in spec order.
