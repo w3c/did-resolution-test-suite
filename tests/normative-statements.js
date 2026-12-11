@@ -1,3 +1,4 @@
+/* eslint-disable @stylistic/max-len -- one spec sentence per line */
 /*
  * Normative statements of the DID Resolution specification: every
  * sentence with an RFC 2119 keyword, verbatim. See "Normative statements"
@@ -17,23 +18,11 @@ export const sections = [
     title: 'DID Parameters',
     id: 'did-parameters',
     statements: [
-      {key: '3 (1)', level: 'MUST', text:
-        'For each DID parameter that is present, its associated value MUST ' +
-        'be a scalar value string serialized into ASCII according to ' +
-        'section 3.1 of RFC3987.'},
-      {key: '3 (2)', level: 'SHOULD', text:
-        'Some DID parameters are completely independent of any specific DID ' +
-        'method and SHOULD function the same way for all DIDs.'},
-      {key: '3 (3)', level: 'MAY', text:
-        'Support for all DID Parameters is OPTIONAL.'},
-      {key: '3 (4)', level: 'MUST', text:
-        'If present, the associated value MUST be represented in the ' +
-        'datetime format as defined in 3.1 Datetime.'},
-      {key: '3 (5)', level: 'SHOULD', text:
-        'For maximum interoperability, it is RECOMMENDED that DID ' +
-        'parameters use the DID Document Properties Extensions mechanism ' +
-        '[DID-EXTENSIONS-PROPERTIES], to avoid collision with other uses of ' +
-        'the same DID parameter with different semantics.'}
+      {key: '3 (1)', level: 'MUST', text: 'For each DID parameter that is present, its associated value MUST be a scalar value string serialized into ASCII according to section 3.1 of RFC3987.'},
+      {key: '3 (2)', level: 'SHOULD', text: 'Some DID parameters are completely independent of any specific DID method and SHOULD function the same way for all DIDs.'},
+      {key: '3 (3)', level: 'MAY', text: 'Support for all DID Parameters is OPTIONAL.'},
+      {key: '3 (4)', level: 'MUST', text: 'If present, the associated value MUST be represented in the datetime format as defined in 3.1 Datetime.'},
+      {key: '3 (5)', level: 'SHOULD', text: 'For maximum interoperability, it is RECOMMENDED that DID parameters use the DID Document Properties Extensions mechanism [DID-EXTENSIONS-PROPERTIES], to avoid collision with other uses of the same DID parameter with different semantics.'}
     ]
   },
   {
@@ -41,13 +30,8 @@ export const sections = [
     title: 'Datetime',
     id: 'datetime',
     statements: [
-      {key: '3.1 (1)', level: 'MUST', text:
-        'All datetime values in this specification MUST be an ASCII string ' +
-        'which is a valid XML datetime value defined by the [VC-DATA-MODEL] ' +
-        'in Verifiable Credentials Data Model v2.0.'},
-      {key: '3.1 (2)', level: 'MUST', text:
-        'Additionally, timestamps used in DID Resolution MUST be adjusted ' +
-        'to UTC without sub-second decimal precision.'}
+      {key: '3.1 (1)', level: 'MUST', text: 'All datetime values in this specification MUST be an ASCII string which is a valid XML datetime value defined by the [VC-DATA-MODEL] in Verifiable Credentials Data Model v2.0.'},
+      {key: '3.1 (2)', level: 'MUST', text: 'Additionally, timestamps used in DID Resolution MUST be adjusted to UTC without sub-second decimal precision.'}
     ]
   },
   {
@@ -55,37 +39,16 @@ export const sections = [
     title: 'DID Resolution',
     id: 'resolving',
     statements: [
-      {key: '4 (1)', level: 'MUST', text:
-        'All conforming DID resolvers MUST implement the DID resolution ' +
-        'function for at least one DID method and MUST be able to return a ' +
-        'DID document.'},
-      {key: '4 (2)', level: 'MUST', text:
-        'This input is REQUIRED and the value MUST be a conformant DID as ' +
-        'defined in Decentralized Identifiers (DIDs) v1.0.'},
-      {key: '4 (3)', level: 'MUST', text:
-        'This input is REQUIRED, but the structure MAY be empty.'},
-      {key: '4 (4)', level: 'MUST', text:
-        'This structure is REQUIRED, and in the case of an error in the ' +
-        'resolution process, this MUST NOT be empty.'},
-      {key: '4 (5)', level: 'MUST', text:
-        'If the resolution is unsuccessful, this structure MUST contain an ' +
-        'error property describing the error.'},
-      {key: '4 (6)', level: 'MUST', text:
-        'If the resolution is successful, this MUST be a DID document that ' +
-        'is capable of being represented in one of the conformant ' +
-        'representations of the Decentralized Identifiers (DIDs) v1.0 ' +
-        'specification.'},
-      {key: '4 (7)', level: 'MUST', text:
-        'The value of id in the resolved DID document MUST be string equal ' +
-        'to the DID that was resolved.'},
-      {key: '4 (8)', level: 'MUST', text:
-        'If the resolution is unsuccessful, this value MUST be empty.'},
-      {key: '4 (9)', level: 'MUST', text:
-        'If the resolution is successful, this MUST be a metadata ' +
-        'structure.'},
-      {key: '4 (10)', level: 'MUST', text:
-        'If the resolution is unsuccessful, this output MUST be an empty ' +
-        'metadata structure.'}
+      {key: '4 (1)', level: 'MUST', text: 'All conforming DID resolvers MUST implement the DID resolution function for at least one DID method and MUST be able to return a DID document.'},
+      {key: '4 (2)', level: 'MUST', text: 'This input is REQUIRED and the value MUST be a conformant DID as defined in Decentralized Identifiers (DIDs) v1.0.'},
+      {key: '4 (3)', level: 'MUST', text: 'This input is REQUIRED, but the structure MAY be empty.'},
+      {key: '4 (4)', level: 'MUST', text: 'This structure is REQUIRED, and in the case of an error in the resolution process, this MUST NOT be empty.'},
+      {key: '4 (5)', level: 'MUST', text: 'If the resolution is unsuccessful, this structure MUST contain an error property describing the error.'},
+      {key: '4 (6)', level: 'MUST', text: 'If the resolution is successful, this MUST be a DID document that is capable of being represented in one of the conformant representations of the Decentralized Identifiers (DIDs) v1.0 specification.'},
+      {key: '4 (7)', level: 'MUST', text: 'The value of id in the resolved DID document MUST be string equal to the DID that was resolved.'},
+      {key: '4 (8)', level: 'MUST', text: 'If the resolution is unsuccessful, this value MUST be empty.'},
+      {key: '4 (9)', level: 'MUST', text: 'If the resolution is successful, this MUST be a metadata structure.'},
+      {key: '4 (10)', level: 'MUST', text: 'If the resolution is unsuccessful, this output MUST be an empty metadata structure.'}
     ]
   },
   {
@@ -93,17 +56,9 @@ export const sections = [
     title: 'DID Resolution Options',
     id: 'did-resolution-options',
     statements: [
-      {key: '4.1 (1)', level: 'SHOULD', text:
-        'The possible properties within this structure and their possible ' +
-        'values SHOULD be registered in the DID Resolution Extensions ' +
-        '[DID-EXTENSIONS-RESOLUTION].'},
-      {key: '4.1 (2)', level: 'MUST', text:
-        'The value MUST be expressed according to the Accept header value ' +
-        'as defined in HTTP Semantics, Section 12.5.1.'},
-      {key: '4.1 (3)', level: 'SHOULD', text:
-        'The DID resolver implementation SHOULD use this value to determine ' +
-        'the representation of the returned didDocument if such a ' +
-        'representation is supported and available.'},
+      {key: '4.1 (1)', level: 'SHOULD', text: 'The possible properties within this structure and their possible values SHOULD be registered in the DID Resolution Extensions [DID-EXTENSIONS-RESOLUTION].'},
+      {key: '4.1 (2)', level: 'MUST', text: 'The value MUST be expressed according to the Accept header value as defined in HTTP Semantics, Section 12.5.1.'},
+      {key: '4.1 (3)', level: 'SHOULD', text: 'The DID resolver implementation SHOULD use this value to determine the representation of the returned didDocument if such a representation is supported and available.'},
       {key: '4.1 (4)', level: 'MAY', text: 'This property is OPTIONAL.'}
     ]
   },
@@ -112,26 +67,13 @@ export const sections = [
     title: 'DID Resolution Metadata',
     id: 'did-resolution-metadata',
     statements: [
-      {key: '4.2 (1)', level: 'SHOULD', text:
-        'The possible properties within this structure and their possible ' +
-        'values SHOULD be registered in the DID Resolution Extensions ' +
-        '[DID-EXTENSIONS-RESOLUTION].'},
+      {key: '4.2 (1)', level: 'SHOULD', text: 'The possible properties within this structure and their possible values SHOULD be registered in the DID Resolution Extensions [DID-EXTENSIONS-RESOLUTION].'},
       {key: '4.2 (2)', level: 'MAY', text: 'This property is OPTIONAL.'},
-      {key: '4.2 (3)', level: 'MUST', text:
-        'If present, the value of this property MUST be an ASCII string ' +
-        'that is the Media Type of the conformant representations.'},
-      {key: '4.2 (4)', level: 'MUST', text:
-        'In this case, the caller of the resolve function MUST use this ' +
-        'value when determining how to parse and process the didDocument.'},
-      {key: '4.2 (5)', level: 'SHOULD', text:
-        'Additional errors SHOULD be registered in the DID Resolution ' +
-        'Extensions [DID-EXTENSIONS-RESOLUTION], together with the URL that ' +
-        'their defining specification gives them (see Section 8. Errors).'},
-      {key: '4.2 (6)', level: 'MAY', text:
-        'DID resolution metadata MAY include a proof property.'},
-      {key: '4.2 (7)', level: 'MUST', text:
-        'If present, the value MUST be a set where each item is a map that ' +
-        'represents a proof.'}
+      {key: '4.2 (3)', level: 'MUST', text: 'If present, the value of this property MUST be an ASCII string that is the Media Type of the conformant representations.'},
+      {key: '4.2 (4)', level: 'MUST', text: 'In this case, the caller of the resolve function MUST use this value when determining how to parse and process the didDocument.'},
+      {key: '4.2 (5)', level: 'SHOULD', text: 'Additional errors SHOULD be registered in the DID Resolution Extensions [DID-EXTENSIONS-RESOLUTION], together with the URL that their defining specification gives them (see Section 8. Errors).'},
+      {key: '4.2 (6)', level: 'MAY', text: 'DID resolution metadata MAY include a proof property.'},
+      {key: '4.2 (7)', level: 'MUST', text: 'If present, the value MUST be a set where each item is a map that represents a proof.'}
     ]
   },
   {
@@ -139,82 +81,30 @@ export const sections = [
     title: 'DID Document Metadata',
     id: 'did-document-metadata',
     statements: [
-      {key: '4.3 (1)', level: 'SHOULD', text:
-        'The possible properties within this structure and their possible ' +
-        'values SHOULD be registered in the DID Document Properties ' +
-        'Extensions [DID-EXTENSIONS-PROPERTIES].'},
-      {key: '4.3 (2)', level: 'SHOULD', text:
-        'DID document metadata SHOULD include a created property to ' +
-        'indicate the timestamp of the Create operation.'},
-      {key: '4.3 (3)', level: 'MUST', text:
-        'The value of the property MUST be represented in the datetime ' +
-        'format as defined in 3.1 Datetime.'},
-      {key: '4.3 (4)', level: 'SHOULD', text:
-        'DID document metadata SHOULD include an updated property to ' +
-        'indicate the timestamp of the last Update operation for the ' +
-        'document version which was resolved.'},
-      {key: '4.3 (5)', level: 'MUST', text:
-        'The value of the property MUST be represented in the datetime ' +
-        'format as defined in 3.1 Datetime.'},
-      {key: '4.3 (6)', level: 'MUST', text:
-        'If a DID has been deactivated, DID document metadata MUST include ' +
-        'this property with the boolean value true.'},
-      {key: '4.3 (7)', level: 'MUST', text:
-        'If a DID has not been deactivated, this property is OPTIONAL, but ' +
-        'if included, MUST have the boolean value false.'},
-      {key: '4.3 (8)', level: 'MAY', text:
-        'DID document metadata MAY include a nextUpdate property if the ' +
-        'resolved document version is not the latest version of the ' +
-        'document.'},
-      {key: '4.3 (9)', level: 'MUST', text:
-        'The value of the property MUST be represented in the datetime ' +
-        'format as defined in 3.1 Datetime.'},
-      {key: '4.3 (10)', level: 'SHOULD', text:
-        'DID document metadata SHOULD include a versionId property to ' +
-        'indicate the version of the last Update operation for the document ' +
-        'version which was resolved.'},
-      {key: '4.3 (11)', level: 'MUST', text:
-        'The value of the property MUST be an ASCII string.'},
-      {key: '4.3 (12)', level: 'MAY', text:
-        'DID document metadata MAY include a nextVersionId property if the ' +
-        'resolved document version is not the latest version of the ' +
-        'document.'},
-      {key: '4.3 (13)', level: 'MUST', text:
-        'The value of the property MUST be an ASCII string.'},
-      {key: '4.3 (14)', level: 'MAY', text:
-        'DID document metadata MAY include an equivalentId property.'},
-      {key: '4.3 (15)', level: 'MUST', text:
-        'If present, the value MUST be a set where each item is a string ' +
-        'that conforms to the rules in Section Decentralized Identifiers ' +
-        '(DIDs) v1.0.'},
-      {key: '4.3 (16)', level: 'MUST', text:
-        'Each equivalentId DID value MUST be produced by, and a form of, ' +
-        'the same DID method as the id property value.'},
-      {key: '4.3 (17)', level: 'MUST', text:
-        'A conforming DID method specification MUST guarantee that each ' +
-        'equivalentId value is logically equivalent to the id property ' +
-        'value.'},
-      {key: '4.3 (18)', level: 'MUST', text:
-        'equivalentId is a much stronger form of equivalence than ' +
-        'alsoKnownAs because the equivalence MUST be guaranteed by the ' +
-        'governing DID method.'},
-      {key: '4.3 (19)', level: 'MAY', text:
-        'DID document metadata MAY include a canonicalId property.'},
-      {key: '4.3 (20)', level: 'MUST', text:
-        'If present, the value MUST be a string that conforms to the rules ' +
-        'in Section Decentralized Identifiers (DIDs) v1.0.'},
-      {key: '4.3 (21)', level: 'MUST', text:
-        'A canonicalId value MUST be produced by, and a form of, the same ' +
-        'DID method as the id property value.'},
-      {key: '4.3 (22)', level: 'MUST', text:
-        'A conforming DID method specification MUST guarantee that the ' +
-        'canonicalId value is logically equivalent to the id property ' +
-        'value.'},
-      {key: '4.3 (23)', level: 'MAY', text:
-        'DID document metadata MAY include a proof property.'},
-      {key: '4.3 (24)', level: 'MUST', text:
-        'If present, the value MUST be a set where each item is a map that ' +
-        'represents a proof.'}
+      {key: '4.3 (1)', level: 'SHOULD', text: 'The possible properties within this structure and their possible values SHOULD be registered in the DID Document Properties Extensions [DID-EXTENSIONS-PROPERTIES].'},
+      {key: '4.3 (2)', level: 'SHOULD', text: 'DID document metadata SHOULD include a created property to indicate the timestamp of the Create operation.'},
+      {key: '4.3 (3)', level: 'MUST', text: 'The value of the property MUST be represented in the datetime format as defined in 3.1 Datetime.'},
+      {key: '4.3 (4)', level: 'SHOULD', text: 'DID document metadata SHOULD include an updated property to indicate the timestamp of the last Update operation for the document version which was resolved.'},
+      {key: '4.3 (5)', level: 'MUST', text: 'The value of the property MUST be represented in the datetime format as defined in 3.1 Datetime.'},
+      {key: '4.3 (6)', level: 'MUST', text: 'If a DID has been deactivated, DID document metadata MUST include this property with the boolean value true.'},
+      {key: '4.3 (7)', level: 'MUST', text: 'If a DID has not been deactivated, this property is OPTIONAL, but if included, MUST have the boolean value false.'},
+      {key: '4.3 (8)', level: 'MAY', text: 'DID document metadata MAY include a nextUpdate property if the resolved document version is not the latest version of the document.'},
+      {key: '4.3 (9)', level: 'MUST', text: 'The value of the property MUST be represented in the datetime format as defined in 3.1 Datetime.'},
+      {key: '4.3 (10)', level: 'SHOULD', text: 'DID document metadata SHOULD include a versionId property to indicate the version of the last Update operation for the document version which was resolved.'},
+      {key: '4.3 (11)', level: 'MUST', text: 'The value of the property MUST be an ASCII string.'},
+      {key: '4.3 (12)', level: 'MAY', text: 'DID document metadata MAY include a nextVersionId property if the resolved document version is not the latest version of the document.'},
+      {key: '4.3 (13)', level: 'MUST', text: 'The value of the property MUST be an ASCII string.'},
+      {key: '4.3 (14)', level: 'MAY', text: 'DID document metadata MAY include an equivalentId property.'},
+      {key: '4.3 (15)', level: 'MUST', text: 'If present, the value MUST be a set where each item is a string that conforms to the rules in Section Decentralized Identifiers (DIDs) v1.0.'},
+      {key: '4.3 (16)', level: 'MUST', text: 'Each equivalentId DID value MUST be produced by, and a form of, the same DID method as the id property value.'},
+      {key: '4.3 (17)', level: 'MUST', text: 'A conforming DID method specification MUST guarantee that each equivalentId value is logically equivalent to the id property value.'},
+      {key: '4.3 (18)', level: 'MUST', text: 'equivalentId is a much stronger form of equivalence than alsoKnownAs because the equivalence MUST be guaranteed by the governing DID method.'},
+      {key: '4.3 (19)', level: 'MAY', text: 'DID document metadata MAY include a canonicalId property.'},
+      {key: '4.3 (20)', level: 'MUST', text: 'If present, the value MUST be a string that conforms to the rules in Section Decentralized Identifiers (DIDs) v1.0.'},
+      {key: '4.3 (21)', level: 'MUST', text: 'A canonicalId value MUST be produced by, and a form of, the same DID method as the id property value.'},
+      {key: '4.3 (22)', level: 'MUST', text: 'A conforming DID method specification MUST guarantee that the canonicalId value is logically equivalent to the id property value.'},
+      {key: '4.3 (23)', level: 'MAY', text: 'DID document metadata MAY include a proof property.'},
+      {key: '4.3 (24)', level: 'MUST', text: 'If present, the value MUST be a set where each item is a map that represents a proof.'}
     ]
   },
   {
@@ -222,26 +112,12 @@ export const sections = [
     title: 'DID Resolution Algorithm',
     id: 'resolving-algorithm',
     statements: [
-      {key: '4.4 (1)', level: 'MUST', text:
-        'Validate that the input DID conforms to the did rule of the DID ' +
-        'Syntax. If not, the DID resolver MUST return the following result:'},
-      {key: '4.4 (2)', level: 'MUST', text:
-        'Determine whether the DID method of the input DID is supported by ' +
-        'the DID resolver that implements this algorithm. If not, the DID ' +
-        'resolver MUST return the following result:'},
-      {key: '4.4 (3)', level: 'MUST', text:
-        'Determine whether the input DID resolution options are supported ' +
-        'by the DID resolver that implements this algorithm. If not, the ' +
-        'DID resolver MUST return the following result:'},
-      {key: '4.4 (4)', level: 'MUST', text:
-        'Determine whether the input DID resolution options are valid. If ' +
-        'not, the DID resolver MUST return the following result:'},
-      {key: '4.4 (5)', level: 'MUST', text:
-        'This result MUST be represented in a conformant representation.'},
-      {key: '4.4 (6)', level: 'MUST', text:
-        'If the DID resolver encounters any unexpected errors during the ' +
-        'execution of the DID Resolution algorithm, it MUST return the ' +
-        'following result:'}
+      {key: '4.4 (1)', level: 'MUST', text: 'Validate that the input DID conforms to the did rule of the DID Syntax. If not, the DID resolver MUST return the following result:'},
+      {key: '4.4 (2)', level: 'MUST', text: 'Determine whether the DID method of the input DID is supported by the DID resolver that implements this algorithm. If not, the DID resolver MUST return the following result:'},
+      {key: '4.4 (3)', level: 'MUST', text: 'Determine whether the input DID resolution options are supported by the DID resolver that implements this algorithm. If not, the DID resolver MUST return the following result:'},
+      {key: '4.4 (4)', level: 'MUST', text: 'Determine whether the input DID resolution options are valid. If not, the DID resolver MUST return the following result:'},
+      {key: '4.4 (5)', level: 'MUST', text: 'This result MUST be represented in a conformant representation.'},
+      {key: '4.4 (6)', level: 'MUST', text: 'If the DID resolver encounters any unexpected errors during the execution of the DID Resolution algorithm, it MUST return the following result:'}
     ]
   },
   {
@@ -249,17 +125,9 @@ export const sections = [
     title: 'DID URL Dereferencing',
     id: 'dereferencing',
     statements: [
-      {key: '5 (1)', level: 'MUST', text:
-        'All conformant DID-enabled applications MUST execute the steps in ' +
-        'this algorithm.'},
-      {key: '5 (2)', level: 'MUST', text:
-        'All conforming DID-enabled applications MUST allow DID URL Users ' +
-        'to set the resolvers they trust to be used for any specific DID ' +
-        'Method.'},
-      {key: '5 (3)', level: 'SHOULD', text:
-        'Similarly, conforming DID-enabled applications SHOULD allow DID ' +
-        'URL Users to set the handlers to be used for any specific handling ' +
-        'strategy.'}
+      {key: '5 (1)', level: 'MUST', text: 'All conformant DID-enabled applications MUST execute the steps in this algorithm.'},
+      {key: '5 (2)', level: 'MUST', text: 'All conforming DID-enabled applications MUST allow DID URL Users to set the resolvers they trust to be used for any specific DID Method.'},
+      {key: '5 (3)', level: 'SHOULD', text: 'Similarly, conforming DID-enabled applications SHOULD allow DID URL Users to set the handlers to be used for any specific handling strategy.'}
     ]
   },
   {
@@ -267,11 +135,7 @@ export const sections = [
     title: 'Prepare for Resolution',
     id: 'prepare-for-resolution',
     statements: [
-      {key: '5.1.1 (1)', level: 'MUST', text:
-        'Validate that the input DID URL conforms to the did-url rule of ' +
-        'the DID URL Syntax. If not, the DID-enabled application MUST end ' +
-        'DID URL processing, indicating a failure due to an ' +
-        'https://www.w3.org/ns/did#INVALID_DID_URL'}
+      {key: '5.1.1 (1)', level: 'MUST', text: 'Validate that the input DID URL conforms to the did-url rule of the DID URL Syntax. If not, the DID-enabled application MUST end DID URL processing, indicating a failure due to an https://www.w3.org/ns/did#INVALID_DID_URL'}
     ]
   },
   {
@@ -279,16 +143,8 @@ export const sections = [
     title: 'Invoke the Handler',
     id: 'invoke-the-handler',
     statements: [
-      {key: '5.1.4 (1)', level: 'MAY', text:
-        'In addition to any query parameters defined by the specification ' +
-        'for the determined handling strategy, a handler MAY process ' +
-        'strategy-independent parameters: DID URL query parameters that are ' +
-        'not tied to any one handling strategy, and that are defined in 3. ' +
-        'DID Parameters, by a DID parameter extension, or by the DID ' +
-        'method.'},
-      {key: '5.1.4 (2)', level: 'MUST', text:
-        'A handler MUST ignore query parameters it does not support, and ' +
-        'MAY report a warning identifying them.'}
+      {key: '5.1.4 (1)', level: 'MAY', text: 'In addition to any query parameters defined by the specification for the determined handling strategy, a handler MAY process strategy-independent parameters: DID URL query parameters that are not tied to any one handling strategy, and that are defined in 3. DID Parameters, by a DID parameter extension, or by the DID method.'},
+      {key: '5.1.4 (2)', level: 'MUST', text: 'A handler MUST ignore query parameters it does not support, and MAY report a warning identifying them.'}
     ]
   },
   {
@@ -296,11 +152,7 @@ export const sections = [
     title: 'Use the Handler Result',
     id: 'use-the-handler-result',
     statements: [
-      {key: '5.1.5 (1)', level: 'MAY', text:
-        'A DID-enabled application MAY apply to the handler result any ' +
-        'strategy-independent parameters (see 5.1.4 Invoke the Handler) ' +
-        'that it supports and that the handler did not already apply, such ' +
-        'as parameters that transform the returned resource.'}
+      {key: '5.1.5 (1)', level: 'MAY', text: 'A DID-enabled application MAY apply to the handler result any strategy-independent parameters (see 5.1.4 Invoke the Handler) that it supports and that the handler did not already apply, such as parameters that transform the returned resource.'}
     ]
   },
   {
@@ -308,14 +160,8 @@ export const sections = [
     title: 'Default Service Handler',
     id: 'default-service-handler',
     statements: [
-      {key: '5.3 (1)', level: 'MUST', text:
-        'Implementations MUST keep track of each endpoint as it is ' +
-        'attempted, so that each is exercised until either a successful ' +
-        'result is returned or the complete set of endpoints has been ' +
-        'attempted.'},
-      {key: '5.3 (2)', level: 'MUST', text:
-        'Any resulting resource URL MUST again satisfy the check in the ' +
-        'Normalize Path step.'}
+      {key: '5.3 (1)', level: 'MUST', text: 'Implementations MUST keep track of each endpoint as it is attempted, so that each is exercised until either a successful result is returned or the complete set of endpoints has been attempted.'},
+      {key: '5.3 (2)', level: 'MUST', text: 'Any resulting resource URL MUST again satisfy the check in the Normalize Path step.'}
     ]
   },
   {
@@ -323,12 +169,7 @@ export const sections = [
     title: 'Return DID Document',
     id: 'return-did-document-dereferencing-algorithm',
     statements: [
-      {key: '5.5 (1)', level: 'MUST', text:
-        'If this strategy was set by the Default DID Document Step after an ' +
-        'earlier step of 5.1.3 Determine Handling Strategy raised an error, ' +
-        'the DID-enabled application MUST make those errors available, ' +
-        'along with the DID document, to the context in which dereferencing ' +
-        'was initiated.'}
+      {key: '5.5 (1)', level: 'MUST', text: 'If this strategy was set by the Default DID Document Step after an earlier step of 5.1.3 Determine Handling Strategy raised an error, the DID-enabled application MUST make those errors available, along with the DID document, to the context in which dereferencing was initiated.'}
     ]
   },
   {
@@ -336,8 +177,7 @@ export const sections = [
     title: 'Dereferencing Errors',
     id: 'dereferencing-errors',
     statements: [
-      {key: '5.6 (1)', level: 'SHOULD', text:
-        'DID-enabled applications SHOULD use these errors when appropriate.'}
+      {key: '5.6 (1)', level: 'SHOULD', text: 'DID-enabled applications SHOULD use these errors when appropriate.'}
     ]
   },
   {
@@ -345,21 +185,11 @@ export const sections = [
     title: 'Metadata Structure',
     id: 'metadata-structure',
     statements: [
-      {key: '6 (1)', level: 'MUST', text:
-        'The structure used to communicate this metadata MUST be a map of ' +
-        'properties.'},
-      {key: '6 (2)', level: 'MUST', text:
-        'Each property name MUST be a string.'},
-      {key: '6 (3)', level: 'MUST', text:
-        'Each property value, and each value within any complex data ' +
-        'structure such as a map or list, MUST be a string, number, map, ' +
-        'list, set, boolean, or null.'},
-      {key: '6 (4)', level: 'MUST', text:
-        'The entire metadata structure MUST be serializable according to ' +
-        'the JSON serialization rules in the [INFRA] specification.'},
-      {key: '6 (5)', level: 'MAY', text:
-        'Implementations MAY serialize the metadata structure to other data ' +
-        'formats.'}
+      {key: '6 (1)', level: 'MUST', text: 'The structure used to communicate this metadata MUST be a map of properties.'},
+      {key: '6 (2)', level: 'MUST', text: 'Each property name MUST be a string.'},
+      {key: '6 (3)', level: 'MUST', text: 'Each property value, and each value within any complex data structure such as a map or list, MUST be a string, number, map, list, set, boolean, or null.'},
+      {key: '6 (4)', level: 'MUST', text: 'The entire metadata structure MUST be serializable according to the JSON serialization rules in the [INFRA] specification.'},
+      {key: '6 (5)', level: 'MAY', text: 'Implementations MAY serialize the metadata structure to other data formats.'}
     ]
   },
   {
@@ -367,25 +197,12 @@ export const sections = [
     title: 'Errors',
     id: 'errors',
     statements: [
-      {key: '8 (1)', level: 'SHOULD', text:
-        'Implementers SHOULD use [RFC9457] to encode the error data ' +
-        'structure.'},
-      {key: '8 (2)', level: 'MUST', text:
-        'The type value of the error object MUST be a URL.'},
-      {key: '8 (3)', level: 'SHOULD', text:
-        'The title value SHOULD provide a short but specific human-readable ' +
-        'string for the error.'},
-      {key: '8 (4)', level: 'SHOULD', text:
-        'The detail value SHOULD provide a longer human-readable string for ' +
-        'the error.'},
-      {key: '8 (5)', level: 'MUST', text:
-        'A specification that defines an error type not defined in this ' +
-        'section MUST define the URL to use as its type value, and MAY ' +
-        'declare that it refines one of the error types defined in this ' +
-        'section.'},
-      {key: '8 (6)', level: 'SHOULD', text:
-        'The value of the detail field SHOULD provide a longer description ' +
-        'of the feature that is not supported by the resolver.'}
+      {key: '8 (1)', level: 'SHOULD', text: 'Implementers SHOULD use [RFC9457] to encode the error data structure.'},
+      {key: '8 (2)', level: 'MUST', text: 'The type value of the error object MUST be a URL.'},
+      {key: '8 (3)', level: 'SHOULD', text: 'The title value SHOULD provide a short but specific human-readable string for the error.'},
+      {key: '8 (4)', level: 'SHOULD', text: 'The detail value SHOULD provide a longer human-readable string for the error.'},
+      {key: '8 (5)', level: 'MUST', text: 'A specification that defines an error type not defined in this section MUST define the URL to use as its type value, and MAY declare that it refines one of the error types defined in this section.'},
+      {key: '8 (6)', level: 'SHOULD', text: 'The value of the detail field SHOULD provide a longer description of the feature that is not supported by the resolver.'}
     ]
   },
   {
@@ -393,43 +210,18 @@ export const sections = [
     title: 'HTTP(S) Binding',
     id: 'bindings-https',
     statements: [
-      {key: '9.1 (1)', level: 'MUST', text:
-        'All conforming network-based DID resolvers MUST implement the GET ' +
-        'version of the HTTPS binding and MAY implement the POST version.'},
+      {key: '9.1 (1)', level: 'MUST', text: 'All conforming network-based DID resolvers MUST implement the GET version of the HTTPS binding and MAY implement the POST version.'},
       {key: '9.1 (2)', level: 'MUST', text: 'All HTTPS bindings MUST use TLS.'},
-      {key: '9.1 (3)', level: 'MAY', text:
-        'Use of DNS names in certificates is NOT REQUIRED; resolvers MAY ' +
-        'use TLS certificates issued for IP addresses.'},
-      {key: '9.1 (4)', level: 'MUST', text:
-        'The input DID MUST be URL-encoded (as specified in RFC3986 Section ' +
-        '2.1).'},
-      {key: '9.1 (5)', level: 'MUST', text:
-        'If the DID resolution function returns an error metadata property ' +
-        'in the didResolutionMetadata, then the HTTP response status code ' +
-        'MUST correspond to the type property of the error object, ' +
-        'according to the following table:'},
-      {key: '9.1 (6)', level: 'MUST', text:
-        'The HTTP response status code MUST be 410, even if a step below ' +
-        'requires a different status code.'},
-      {key: '9.1 (7)', level: 'MUST', text:
-        'If the function is successful, the HTTP response status code MUST ' +
-        'be 200.'},
-      {key: '9.1 (8)', level: 'MUST', text:
-        'The HTTP body MUST contain a DID resolution result (see 7. DID ' +
-        'Resolution Result) that is the result of the DID resolution ' +
-        'function.'},
-      {key: '9.1 (9)', level: 'MUST', text:
-        'The HTTP response status code MUST be 200.'},
-      {key: '9.1 (10)', level: 'MUST', text:
-        'The HTTP response MUST contain a Content-Type HTTP response ' +
-        'header.'},
-      {key: '9.1 (11)', level: 'MUST', text:
-        'Its value MUST be the value of the contentType metadata property ' +
-        'in the didResolutionMetadata (see 4.2 DID Resolution Metadata).'},
-      {key: '9.1 (12)', level: 'MUST', text:
-        'The HTTP response body MUST contain the didDocument that is the ' +
-        'result of the DID resolution function, in the representation ' +
-        'corresponding to the Content-Type HTTP response header.'}
+      {key: '9.1 (3)', level: 'MAY', text: 'Use of DNS names in certificates is NOT REQUIRED; resolvers MAY use TLS certificates issued for IP addresses.'},
+      {key: '9.1 (4)', level: 'MUST', text: 'The input DID MUST be URL-encoded (as specified in RFC3986 Section 2.1).'},
+      {key: '9.1 (5)', level: 'MUST', text: 'If the DID resolution function returns an error metadata property in the didResolutionMetadata, then the HTTP response status code MUST correspond to the type property of the error object, according to the following table:'},
+      {key: '9.1 (6)', level: 'MUST', text: 'The HTTP response status code MUST be 410, even if a step below requires a different status code.'},
+      {key: '9.1 (7)', level: 'MUST', text: 'If the function is successful, the HTTP response status code MUST be 200.'},
+      {key: '9.1 (8)', level: 'MUST', text: 'The HTTP body MUST contain a DID resolution result (see 7. DID Resolution Result) that is the result of the DID resolution function.'},
+      {key: '9.1 (9)', level: 'MUST', text: 'The HTTP response status code MUST be 200.'},
+      {key: '9.1 (10)', level: 'MUST', text: 'The HTTP response MUST contain a Content-Type HTTP response header.'},
+      {key: '9.1 (11)', level: 'MUST', text: 'Its value MUST be the value of the contentType metadata property in the didResolutionMetadata (see 4.2 DID Resolution Metadata).'},
+      {key: '9.1 (12)', level: 'MUST', text: 'The HTTP response body MUST contain the didDocument that is the result of the DID resolution function, in the representation corresponding to the Content-Type HTTP response header.'}
     ]
   },
   {
@@ -437,13 +229,8 @@ export const sections = [
     title: 'Caching',
     id: 'caching',
     statements: [
-      {key: '10.2 (1)', level: 'MAY', text:
-        'This resolution option is OPTIONAL.'},
-      {key: '10.2 (2)', level: 'MUST', text:
-        'Resolvers that deny resolution without caching MUST respond with a ' +
-        'FEATURE_NOT_SUPPORTED error that makes it clear that bypassing the ' +
-        'cache was not permitted so the DID-enabled application can attempt ' +
-        'to resolve without using noCache.'}
+      {key: '10.2 (1)', level: 'MAY', text: 'This resolution option is OPTIONAL.'},
+      {key: '10.2 (2)', level: 'MUST', text: 'Resolvers that deny resolution without caching MUST respond with a FEATURE_NOT_SUPPORTED error that makes it clear that bypassing the cache was not permitted so the DID-enabled application can attempt to resolve without using noCache.'}
     ]
   },
   {
@@ -451,10 +238,7 @@ export const sections = [
     title: 'Versioning',
     id: 'versioning',
     statements: [
-      {key: '10.4 (1)', level: 'MAY', text:
-        'DID document metadata MAY contain a versionId property that ' +
-        'changes with each Update operation that is performed on a DID ' +
-        'document.'}
+      {key: '10.4 (1)', level: 'MAY', text: 'DID document metadata MAY contain a versionId property that changes with each Update operation that is performed on a DID document.'}
     ]
   },
   {
@@ -462,10 +246,7 @@ export const sections = [
     title: 'VDR Network Forks',
     id: 'vdr-forks',
     statements: [
-      {key: '10.5 (1)', level: 'SHOULD', text:
-        'Therefore, the specification of a DID method that uses a ' +
-        'distributed system as a VDR SHOULD specify a means by which the ' +
-        'VDR they are using can be disambiguated from such forks.'}
+      {key: '10.5 (1)', level: 'SHOULD', text: 'Therefore, the specification of a DID method that uses a distributed system as a VDR SHOULD specify a means by which the VDR they are using can be disambiguated from such forks.'}
     ]
   }
 ];
