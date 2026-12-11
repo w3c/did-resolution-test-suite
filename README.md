@@ -11,6 +11,7 @@
     - [Adding a resolver](#adding-a-resolver)
     - [Adding test DIDs for a DID method](#adding-test-dids-for-a-did-method)
     - [How resolvers appear in the report](#how-resolvers-appear-in-the-report)
+  - [Normative statements](#normative-statements)
   - [LICENSE](#license)
 
 
@@ -108,6 +109,30 @@ resolver. By default each result covers all of a resolver's test DIDs: a test
 fails if it fails for any of them. Use the DID method selector above a table to
 see results for a single DID method; resolvers that don't support that method
 show "—". The selector is added by this repository's [`matrix.hbs`](matrix.hbs).
+
+## Normative statements
+
+[`tests/normative-statements.js`](tests/normative-statements.js) lists every
+sentence in the DID Resolution specification that contains an RFC 2119 keyword
+(MUST, SHOULD, MAY, and so on). The text is copied from the spec word for
+word. The file header names the version of the spec it was taken from.
+
+- `NORMATIVE` maps a key to the sentence. The key is the section number and
+  the sentence's position in that section, for example `4.4 (2)`.
+- `SECTION` maps a key to its section heading, and `LINK` to that section in
+  the specification.
+- `REQUIRED` lists the keys of MUST and REQUIRED statements. Only these are
+  meant to be tested. SHOULD, MAY, OPTIONAL and NOT REQUIRED statements are
+  listed but not tested.
+
+[`docs/normative-statements.md`](docs/normative-statements.md) shows the same
+list as one table per section, with the existing test that covers each
+statement, or "none".
+
+When the specification changes, update both files from the new version. Keep
+each sentence exactly as the spec writes it. Where a sentence only makes sense
+with the one before it, such as "If not, the DID resolver MUST return the
+following result:" in an algorithm step, join the two sentences in spec order.
 
 ## LICENSE
 
