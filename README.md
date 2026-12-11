@@ -115,15 +115,20 @@ show "—". The selector is added by this repository's [`matrix.hbs`](matrix.hbs
 [`tests/normative-statements.js`](tests/normative-statements.js) lists every
 sentence in the DID Resolution specification that contains an RFC 2119 keyword
 (MUST, SHOULD, MAY, and so on). The text is copied from the spec word for
-word. The file header names the version of the spec it was taken from.
+word. The module has two exports:
 
-- `NORMATIVE` maps a key to the sentence. The key is the section number and
-  the sentence's position in that section, for example `4.4 (2)`.
-- `SECTION` maps a key to its section heading, and `LINK` to that section in
-  the specification.
-- `REQUIRED` lists the keys of MUST and REQUIRED statements. Only these are
-  meant to be tested. SHOULD, MAY, OPTIONAL and NOT REQUIRED statements are
-  listed but not tested.
+- `spec` names the version the statements were taken from: title, URL,
+  status and date.
+- `sections` lists the spec's sections in order. Each has its `number`,
+  `title`, and `id`, the section's anchor in the spec (`url#id`), and its
+  `statements`.
+- Each statement has a `key`, a `level` and its `text`. The key is the section
+  number and the sentence's position in that section, for example `4.4 (2)`.
+  The level is the strongest keyword in the sentence: `MUST` (MUST, MUST NOT,
+  REQUIRED), `SHOULD` (SHOULD, RECOMMENDED) or `MAY` (MAY, OPTIONAL, NOT
+  REQUIRED).
+- Only `MUST` statements are meant to be tested. `SHOULD` and `MAY`
+  statements are listed but not tested.
 
 [`docs/normative-statements.md`](docs/normative-statements.md) shows the same
 list as one table per section, with the existing test that covers each
