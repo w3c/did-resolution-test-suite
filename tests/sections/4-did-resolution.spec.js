@@ -1,6 +1,6 @@
 import * as chai from 'chai';
 import {addQueryParametersToUrl, cachedFetch, forAnyDidMethod,
-  forEachResult, forEachTestCase, resolvers, sectionTitle, statement,
+  forEachResult, forEachTestCase, pending, resolvers, sectionTitle, statement,
   statementTest, testedDidMethods} from '../helpers.js';
 import {checkConformantDidDocument, checkErrorResolutionResult,
   checkSuccessfulResolutionResult} from '../assertions.js';
@@ -215,7 +215,7 @@ describe(sectionTitle('4'), function() {
       statementTest('4.4 (5)', async function() {
         await forEachResult(this, validDids, resolve, ({didDocument}) => {
           if(!didDocument) {
-            return 'pending';
+            return pending('didDocument is absent');
           }
           checkConformantDidDocument(didDocument);
         });
