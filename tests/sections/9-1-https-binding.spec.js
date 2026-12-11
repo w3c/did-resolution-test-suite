@@ -1,7 +1,7 @@
 import * as chai from 'chai';
 import {addQueryParametersToUrl, cachedFetch, forAnyDidMethod,
-  forEachTestCase, resolvers, sectionTitle, statement, statementTest,
-  testedDidMethods} from '../helpers.js';
+  forEachTestCase, pending, resolvers, sectionTitle, skipReason, skipWith,
+  statement, statementTest, testedDidMethods} from '../helpers.js';
 import {checkSuccessfulResolutionResult} from '../assertions.js';
 import {helpers} from 'mocha-w3c-interop-reporter';
 
@@ -10,6 +10,7 @@ const should = chai.should();
 const expect = chai.expect;
 
 const DID_RESOLUTION_MEDIA_TYPE = 'application/did-resolution';
+const NOT_SUPPORTED_406 = 'application/did not supported (HTTP 406)';
 
 // The spec's 9.1 table: error type → HTTP status code. A type not in the
 // table leaves the status to the implementation.
@@ -27,18 +28,22 @@ const ERROR_STATUS_CODES = new Map([
 
 // 9.1 (5) applies only when the response carries an error type: check the
 // status against the table for the type the resolver returned. Returns
-// 'pending' when there is no resolution result, no error type, or a type
-// the table does not list.
+// pending(reason) when there is no resolution result, no error type, or a
+// type the table does not list.
 async function checkErrorStatus(rv) {
   let resolutionResult;
   try {
     resolutionResult = await rv.json();
   } catch {
-    return 'pending';
+    return pending(`response body (HTTP ${rv.status}) is not JSON`);
   }
   const type = resolutionResult?.didResolutionMetadata?.error?.type;
+  if(type === undefined) {
+    return pending(`no error type in the response (HTTP ${rv.status})`);
+  }
   if(!ERROR_STATUS_CODES.has(type)) {
-    return 'pending';
+    return pending(
+      `error type ${JSON.stringify(type)} is not in the 9.1 table`);
   }
   rv.status.should.equal(ERROR_STATUS_CODES.get(type),
     `HTTP status for error type ${type}`);
@@ -121,7 +126,7 @@ describe(sectionTitle('9.1'), function() {
             const rv = await resolve(testCase, 'application/did');
             if(rv.status === 406) {
               // application/did is not supported, so nothing to test
-              return 'pending';
+              return pending(NOT_SUPPORTED_406);
             }
             rv.ok.should.be.true;
             // The representation corresponds to the Content-Type header: a
@@ -143,7 +148,7 @@ describe(sectionTitle('9.1'), function() {
           await forEachTestCase(this, validDids, async testCase => {
             const rv = await resolve(testCase, 'application/did');
             if(rv.status === 406) {
-              return 'pending';
+              return pending(NOT_SUPPORTED_406);
             }
             rv.status.should.equal(200);
           });
@@ -154,7 +159,9 @@ describe(sectionTitle('9.1'), function() {
             const rv = await resolve(testCase, 'application/did');
             if(!rv.ok) {
               // not a successful response; 9.1 (9) reports the status
-              return 'pending';
+              return pending(
+                `application/did request failed (HTTP ${rv.status}); ` +
+                'see 9.1 (9)');
             }
             expect(rv.headers.get('Content-Type'), 'Content-Type header')
               .to.be.a('string').that.is.not.empty;
@@ -190,8 +197,9 @@ describe(sectionTitle('9.1'), function() {
         statementTest('9.1 (5)', async function() {
           const url = `${endpoint}/${badDid}`;
           const rv = await cachedFetch(url, DID_RESOLUTION_MEDIA_TYPE);
-          if(await checkErrorStatus(rv) === 'pending') {
-            this.skip();
+          const reason = skipReason(await checkErrorStatus(rv));
+          if(reason !== undefined) {
+            skipWith(this, reason);
           }
         }, {qualifier: `(input: "${badDid}")`});
       }
@@ -200,8 +208,9 @@ describe(sectionTitle('9.1'), function() {
         const unsupportedDid = 'did:unsupported:123456789abcdefghi';
         const url = `${endpoint}/${unsupportedDid}`;
         const rv = await cachedFetch(url, DID_RESOLUTION_MEDIA_TYPE);
-        if(await checkErrorStatus(rv) === 'pending') {
-          this.skip();
+        const reason = skipReason(await checkErrorStatus(rv));
+        if(reason !== undefined) {
+          skipWith(this, reason);
         }
       }, {qualifier: '(unsupported DID method)'});
 

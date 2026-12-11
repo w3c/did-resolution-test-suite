@@ -1,6 +1,7 @@
 import * as chai from 'chai';
-import {addQueryParametersToUrl, cachedFetch, forEachTestCase, resolvers,
-  sectionTitle, statementTest, testedDidMethods} from '../helpers.js';
+import {addQueryParametersToUrl, cachedFetch, forEachTestCase, pending,
+  resolvers, sectionTitle, skipReason, skipWith, statementTest,
+  testedDidMethods} from '../helpers.js';
 import {helpers} from 'mocha-w3c-interop-reporter';
 import {isAbsoluteUrl} from '../assertions.js';
 
@@ -8,18 +9,19 @@ const expect = chai.expect;
 const DID_RESOLUTION_MEDIA_TYPE = 'application/did-resolution';
 
 // 8 (2) applies to an error object: check its type is a URL. Returns
-// 'pending' when the response carries no error object with a type (no
+// pending(reason) when the response carries no error object with a type (no
 // resolution result, or no error); other statements report that.
 async function checkErrorTypeIsUrl(rv) {
   let resolutionResult;
   try {
     resolutionResult = await rv.json();
   } catch {
-    return 'pending';
+    return pending(`response body (HTTP ${rv.status}) is not JSON`);
   }
   const error = resolutionResult?.didResolutionMetadata?.error;
   if(error?.type === undefined) {
-    return 'pending';
+    return pending(
+      `no error object with a type in the response (HTTP ${rv.status})`);
   }
   expect(isAbsoluteUrl(error.type),
     `error type ${JSON.stringify(error.type)} is a URL`).to.be.true;
@@ -42,8 +44,9 @@ describe(sectionTitle('8'), function() {
         statementTest('8 (2)', async function() {
           const rv = await cachedFetch(`${endpoint}/${badDid}`,
             DID_RESOLUTION_MEDIA_TYPE);
-          if(await checkErrorTypeIsUrl(rv) === 'pending') {
-            this.skip();
+          const reason = skipReason(await checkErrorTypeIsUrl(rv));
+          if(reason !== undefined) {
+            skipWith(this, reason);
           }
         }, {qualifier: `(input: "${badDid}")`});
       }
@@ -52,8 +55,9 @@ describe(sectionTitle('8'), function() {
         const rv = await cachedFetch(
           `${endpoint}/did:unsupported:123456789abcdefghi`,
           DID_RESOLUTION_MEDIA_TYPE);
-        if(await checkErrorTypeIsUrl(rv) === 'pending') {
-          this.skip();
+        const reason = skipReason(await checkErrorTypeIsUrl(rv));
+        if(reason !== undefined) {
+          skipWith(this, reason);
         }
       }, {qualifier: '(unsupported DID method)'});
 

@@ -1,6 +1,7 @@
 import * as chai from 'chai';
-import {addQueryParametersToUrl, cachedFetch, forEachTestCase, resolvers,
-  sectionTitle, statementTest, testedDidMethods} from '../helpers.js';
+import {addQueryParametersToUrl, cachedFetch, forEachTestCase, pending,
+  resolvers, sectionTitle, statementTest, testedDidMethods}
+  from '../helpers.js';
 import {isMap, metadataEntries} from '../assertions.js';
 import {helpers} from 'mocha-w3c-interop-reporter';
 
@@ -36,12 +37,13 @@ describe(sectionTitle('6'), function() {
             throw new Error(
               `successful response body is not JSON: ${e.message}`, {cause: e});
           }
-          return 'pending';
+          return pending(
+            `failed response (HTTP ${rv.status}) body is not JSON`);
         }
         const present = STRUCTURES.filter(
           s => resolutionResult?.[s] !== undefined);
         if(present.length === 0) {
-          return 'pending';
+          return pending('no didResolutionMetadata or didDocumentMetadata');
         }
         for(const structure of present) {
           check(structure, resolutionResult[structure]);

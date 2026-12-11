@@ -1,6 +1,6 @@
 import * as chai from 'chai';
 import {addQueryParametersToUrl, cachedFetch, forAnyDidMethod,
-  forEachResult, forEachTestCase, resolvers, sectionTitle, statement,
+  forEachResult, forEachTestCase, pending, resolvers, sectionTitle, statement,
   statementTest, testedDidMethods} from '../helpers.js';
 import {checkConformantDidDocument, checkErrorResolutionResult,
   checkSuccessfulResolutionResult, didMethodOf, isAsciiString, isDid,
@@ -185,7 +185,9 @@ describe(sectionTitle('4'), function() {
 
       // Shape checks on successful results (forEachResult). Each OPTIONAL
       // property is checked where present; a test case without it is
-      // pending, and a row with no such property anywhere is skipped. Some
+      // pending, and a row with no such property anywhere is skipped, with
+      // the absent property as the reason. `read` names the property it
+      // reads in its `path`. Some
       // statements share their wording, so the qualifier names the property
       // and keeps their report rows apart.
       const withDeactivated = [...validDids, ...deactivatedDids];
@@ -195,15 +197,18 @@ describe(sectionTitle('4'), function() {
             (resolutionResult, testCase) => {
               const value = read(resolutionResult);
               if(value === undefined) {
-                return 'pending';
+                return pending(`${read.path} is absent`);
               }
               return check(value, resolutionResult, testCase);
             });
         }, {qualifier});
-      const resolutionMetadata = property =>
-        r => r.didResolutionMetadata?.[property];
-      const documentMetadata = property =>
-        r => r.didDocumentMetadata?.[property];
+      const reader = (path, read) => Object.assign(read, {path});
+      const resolutionMetadata = property => reader(
+        `didResolutionMetadata.${property}`,
+        r => r.didResolutionMetadata?.[property]);
+      const documentMetadata = property => reader(
+        `didDocumentMetadata.${property}`,
+        r => r.didDocumentMetadata?.[property]);
       // the method of the DID document's id, or of the resolved DID
       const methodOfId = (resolutionResult, testCase) =>
         didMethodOf(resolutionResult.didDocument?.id ?? testCase.did);
@@ -253,7 +258,7 @@ describe(sectionTitle('4'), function() {
           const dids = [value].flat().filter(isDid);
           if(dids.length === 0) {
             // nothing to compare; 4.3 (15) reports the value
-            return 'pending';
+            return pending('equivalentId has no DID to compare (see 4.3 (15))');
           }
           for(const did of dids) {
             expect(didMethodOf(did), `DID method of equivalentId ${did}`)
@@ -271,7 +276,7 @@ describe(sectionTitle('4'), function() {
         (value, resolutionResult, testCase) => {
           if(!isDid(value)) {
             // nothing to compare; 4.3 (20) reports the value
-            return 'pending';
+            return pending('canonicalId is not a DID (see 4.3 (20))');
           }
           expect(didMethodOf(value), `DID method of canonicalId ${value}`)
             .to.equal(methodOfId(resolutionResult, testCase));
@@ -284,7 +289,8 @@ describe(sectionTitle('4'), function() {
 
       // "This result" is the output DID document; checked like 4 (6),
       // against tests/did-schema.json. A deactivated DID has none.
-      propertyTest('4.4 (5)', validDids, r => r.didDocument ?? undefined,
+      propertyTest('4.4 (5)', validDids,
+        reader('didDocument', r => r.didDocument ?? undefined),
         value => checkConformantDidDocument(value));
     });
   }

@@ -1,6 +1,7 @@
 import * as chai from 'chai';
-import {addQueryParametersToUrl, cachedFetch, forEachResult, resolvers,
-  sectionTitle, statementTest, testedDidMethods} from '../helpers.js';
+import {addQueryParametersToUrl, cachedFetch, forEachResult, pending,
+  resolvers, sectionTitle, statementTest, testedDidMethods}
+  from '../helpers.js';
 import {isUtcWithoutSubseconds, isXmlDatetime} from '../assertions.js';
 import {helpers} from 'mocha-w3c-interop-reporter';
 
@@ -10,6 +11,7 @@ const DID_RESOLUTION_MEDIA_TYPE = 'application/did-resolution';
 // The datetime values in a resolution result: the DID document metadata
 // properties the spec defines with the datetime format (4.3)
 const DATETIME_PROPERTIES = ['created', 'updated', 'nextUpdate'];
+const NO_DATETIME = 'didDocumentMetadata has no created, updated or nextUpdate';
 
 function datetimeValues(resolutionResult) {
   const metadata = resolutionResult.didDocumentMetadata ?? {};
@@ -35,7 +37,7 @@ describe(sectionTitle('3.1'), function() {
         await forEachResult(this, testCases, resolve, resolutionResult => {
           const values = datetimeValues(resolutionResult);
           if(values.length === 0) {
-            return 'pending';
+            return pending(NO_DATETIME);
           }
           for(const [property, value] of values) {
             expect(isXmlDatetime(value),
@@ -49,7 +51,7 @@ describe(sectionTitle('3.1'), function() {
         await forEachResult(this, testCases, resolve, resolutionResult => {
           const values = datetimeValues(resolutionResult);
           if(values.length === 0) {
-            return 'pending';
+            return pending(NO_DATETIME);
           }
           for(const [property, value] of values) {
             expect(isUtcWithoutSubseconds(value),
