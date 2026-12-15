@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:ebsi:zZeKyEJfUTGwajhNyNX928z",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:ebsi:z21TMNxvnkXtLSazxfiTigZQ",
+      "resolutionOptions": {}
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:plc:z72i7hdynmk6r22z27h6tvur",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:plc:aaaaaaaaaaaaaaaaaaaaaaaa",
+      "resolutionOptions": {}
+    }
+  ]
+}

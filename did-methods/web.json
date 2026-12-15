@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:web:identity.foundation",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:web:example.com",
+      "resolutionOptions": {}
+    }
+  ]
+}
