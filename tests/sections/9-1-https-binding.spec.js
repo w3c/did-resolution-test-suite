@@ -1,8 +1,8 @@
 import * as chai from 'chai';
 import {addQueryParametersToUrl, cachedFetch, forEachTestCase, resolvers,
-  testedDidMethods} from './helpers.js';
+  sectionTitle, statementTest, testedDidMethods} from '../helpers.js';
 import {checkErrorResolutionResult,
-  checkSuccessfulResolutionResult} from './assertions.js';
+  checkSuccessfulResolutionResult} from '../assertions.js';
 import {helpers} from 'mocha-w3c-interop-reporter';
 
 // eslint-disable-next-line no-unused-vars
@@ -23,7 +23,7 @@ const ERROR_STATUS_CODES = {
   INTERNAL_ERROR: 500
 };
 
-describe('10.1 HTTPS Binding', function() {
+describe(sectionTitle('9.1'), function() {
   helpers.setupMatrix.call(this, resolvers);
   // read by matrix.hbs to offer a DID method filter
   this.didMethods = testedDidMethods;
@@ -37,33 +37,20 @@ describe('10.1 HTTPS Binding', function() {
     describe(name, function() {
       beforeEach(helpers.setupRow);
 
-      // Normative: "All HTTPS bindings MUST use TLS"
-      it('All HTTPS bindings MUST use TLS', function() {
-        this.test.link =
-          'https://w3c.github.io/did-resolution/#bindings-https';
+      statementTest('9.1 (2)', function() {
         expect(endpoint).to.match(/^https:\/\//);
       });
 
       if(validDids.length > 0) {
-        // Normative: "All conforming DID resolvers MUST implement the
-        // GET version"
-        it('All conforming DID resolvers MUST implement the GET ' +
-          'version of the HTTPS binding', async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
+        statementTest('9.1 (1)', async function() {
           await forEachTestCase(this, validDids, async testCase => {
             const rv = await resolve(testCase);
             rv.ok.should.be.true;
           });
         });
 
-        // Normative: "If the value of the Content-Type HTTP response header is
-        //   application/did-resolution: The HTTP body MUST contain a DID
-        //   resolution result"
-        it('If Accept is application/did-resolution, HTTP body MUST ' +
-          'contain a DID resolution result', async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
+        // Requests application/did-resolution, the case 9.1 (8) covers
+        statementTest('9.1 (8)', async function() {
           await forEachTestCase(this, validDids, async testCase => {
             const rv = await resolve(testCase);
             rv.ok.should.be.true;
@@ -71,21 +58,18 @@ describe('10.1 HTTPS Binding', function() {
           });
         });
 
-        // Normative: "If the function is successful and returns a didDocument:
-        //   The HTTP response status code MUST be 200"
-        it('If function is successful and returns a didDocument, ' +
-          'HTTP response status code MUST be 200', async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
+        // Requests application/did-resolution, the case 9.1 (7) covers
+        statementTest('9.1 (7)', async function() {
           await forEachTestCase(this, validDids, async testCase => {
             const rv = await resolve(testCase);
             rv.status.should.equal(200);
           });
         });
 
-        // Normative: "The HTTP response MUST contain a Content-Type HTTP
-        //   response header. Its value MUST be the value of the contentType
-        //   metadata property in the didResolutionMetadata"
+        // The spec's Content-Type rules (9.1 (10), (11)) apply when only the
+        // DID document is returned, but this test requests the full
+        // resolution result (application/did-resolution). Its title stays as
+        // it is until the test requests a DID document media type instead.
         it('HTTP response MUST contain a Content-Type header ' +
           'whose value MUST equal ' +
           'contentType in didResolutionMetadata', async function() {
@@ -106,31 +90,7 @@ describe('10.1 HTTPS Binding', function() {
           });
         });
 
-        // Normative: "The HTTP response body MUST contain the didDocument that
-        //   is the result of the DID resolution function, in the
-        //   representation corresponding to the Content-Type HTTP response
-        //   header"
-        it('HTTP response body MUST contain the didDocument result ' +
-          'of the DID resolution function', async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
-          await forEachTestCase(this, validDids, async testCase => {
-            const rv = await resolve(testCase);
-            rv.ok.should.be.true;
-            const resolutionResult = await rv.json();
-            resolutionResult.should.have.property('didDocument');
-            resolutionResult.didDocument.should.be.an('object');
-          });
-        });
-
-        // Normative: "set the Accept HTTP request header to the value of the
-        //   accept resolution option to request only the didDocument value of
-        //   the result"
-        it('If Accept is set to a DID representation media type, ' +
-          'response body MUST contain only the didDocument ' +
-          '(not the full resolution result)', async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
+        statementTest('9.1 (12)', async function() {
           await forEachTestCase(this, validDids, async testCase => {
             // application/did is the DID document media type in DID 1.1
             const rv = await resolve(testCase, 'application/did');
@@ -147,16 +107,10 @@ describe('10.1 HTTPS Binding', function() {
           });
         });
 
-        // Normative (GET): "If any other resolution options or dereferencing
-        //   options than accept are provided: The input DID MUST be URL-encoded
-        //   (as specified in RFC3986 Section 2.1)"
-        // From the server side: the resolver MUST accept URL-encoded DIDs
-        // because clients MUST send URL-encoded DIDs when options are present.
-        it('GET binding: resolver MUST accept URL-encoded DIDs ' +
-          '(required because clients MUST URL-encode when resolution ' +
-          'options other than accept are provided)', async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
+        // 9.1 (4) binds the client: it MUST URL-encode the DID when it sends
+        // resolution options other than accept. The suite is the client, so
+        // this checks the resolver's side: it accepts a URL-encoded DID.
+        statementTest('9.1 (4)', async function() {
           await forEachTestCase(this, validDids,
             async ({did, resolutionOptions}) => {
               const rv = await resolve(
@@ -167,53 +121,35 @@ describe('10.1 HTTPS Binding', function() {
         });
       }
 
-      // --- Error → HTTP status code mapping ---
-
-      // Normative: "INVALID_DID → 400"
+      // 9.1 (5): one test per row of the spec's error → status table
       for(const badDid of ['not-a-did', 'did:example']) {
-        it('INVALID_DID error MUST map to HTTP status 400 ' +
-          `(input: "${badDid}")`, async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
+        statementTest('9.1 (5)', async function() {
           const url = `${endpoint}/${badDid}`;
           const rv = await cachedFetch(url, DID_RESOLUTION_MEDIA_TYPE);
           rv.status.should.equal(ERROR_STATUS_CODES.INVALID_DID);
-        });
+        }, {qualifier: `(INVALID_DID → 400, input: "${badDid}")`});
       }
 
-      // Normative: "METHOD_NOT_SUPPORTED → 501"
-      it('METHOD_NOT_SUPPORTED error MUST map to HTTP ' +
-        'status 501', async function() {
-        this.test.link =
-          'https://w3c.github.io/did-resolution/#bindings-https';
+      statementTest('9.1 (5)', async function() {
         const unsupportedDid = 'did:unsupported:123456789abcdefghi';
         const url = `${endpoint}/${unsupportedDid}`;
         const rv = await cachedFetch(url, DID_RESOLUTION_MEDIA_TYPE);
         rv.status.should.equal(ERROR_STATUS_CODES.METHOD_NOT_SUPPORTED);
-      });
+      }, {qualifier: '(METHOD_NOT_SUPPORTED → 501)'});
 
-      // Normative: "NOT_FOUND → 404"
       if(notFoundDids.length > 0) {
-        it('NOT_FOUND error MUST map to HTTP status 404', async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
+        statementTest('9.1 (5)', async function() {
           await forEachTestCase(this, notFoundDids, async testCase => {
             const rv = await resolve(testCase);
             rv.status.should.equal(ERROR_STATUS_CODES.NOT_FOUND);
             checkErrorResolutionResult(await rv.json(),
               'https://www.w3.org/ns/did#NOT_FOUND');
           });
-        });
+        }, {qualifier: '(NOT_FOUND → 404)'});
       }
 
-      // Normative: "If the DID resolution or DID URL dereferencing function
-      //   returns a deactivated metadata property with the value true …
-      //   The HTTP response status code MUST be 410"
       if(deactivatedDids.length > 0) {
-        it('If deactivated metadata property is true, ' +
-          'HTTP response status MUST be 410', async function() {
-          this.test.link =
-            'https://w3c.github.io/did-resolution/#bindings-https';
+        statementTest('9.1 (6)', async function() {
           await forEachTestCase(this, deactivatedDids, async testCase => {
             const rv = await resolve(testCase);
             rv.status.should.equal(410);

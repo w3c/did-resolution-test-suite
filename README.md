@@ -104,7 +104,7 @@ understands.
 ### How resolvers appear in the report
 
 The report has one section per part of the specification (for example
-"4. DID Resolution" and "10.1 HTTPS Binding"), with a column for every
+"4. DID Resolution" and "9.1 HTTP(S) Binding"), with a column for every
 resolver. By default each result covers all of a resolver's test DIDs: a test
 fails if it fails for any of them. Use the DID method selector above a table to
 see results for a single DID method; resolvers that don't support that method

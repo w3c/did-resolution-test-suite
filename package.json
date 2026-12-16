@@ -4,8 +4,8 @@
   "description": "A test suite for the DID Resolution specification using Mocha and Chai",
   "type": "module",
   "scripts": {
-    "test": "mocha tests/ --timeout 15000",
-    "test:withparams": "mocha tests/ --timeout 15000 --reporter mocha-w3c-interop-reporter --reporter-options title=\"DID Resolution Test Suite\",abstract=./abstract.hbs,matrix=./matrix.hbs,reportDir=./reports,respec=./respecConfig.json,suiteLog=./suite.log,templateData=./reports/index.json",
+    "test": "mocha tests/sections/ --timeout 15000",
+    "test:withparams": "mocha tests/sections/ --timeout 15000 --reporter mocha-w3c-interop-reporter --reporter-options title=\"DID Resolution Test Suite\",abstract=./abstract.hbs,matrix=./matrix.hbs,reportDir=./reports,respec=./respecConfig.json,suiteLog=./suite.log,templateData=./reports/index.json",
     "lint": "eslint ."
   },
   "repository": {

@@ -1,4 +1,39 @@
 import {readdirSync, readFileSync} from 'node:fs';
+import {sections, spec} from './normative-statements.js';
+
+// Statement key → {key, level, text, link}, linking to its spec section
+const statements = new Map(sections.flatMap(({id, statements}) =>
+  statements.map(s => [s.key, {...s, link: `${spec.url}#${id}`}])));
+
+// The spec's normative statement with this key, for test titles and links
+export function statement(key) {
+  const found = statements.get(key);
+  if(!found) {
+    throw new Error(`No normative statement with key "${key}".`);
+  }
+  return found;
+}
+
+// A test titled with the spec's statement, linking to its section. A
+// qualifier after the text keeps report rows apart when several tests
+// check one statement.
+export function statementTest(key, fn, {qualifier} = {}) {
+  const {text, link} = statement(key);
+  return it(qualifier ? `${text} ${qualifier}` : text, function(...args) {
+    this.test.link = link;
+    return fn.apply(this, args);
+  });
+}
+
+// The spec's heading for a section number, for describe titles, for example
+// "4. DID Resolution" or "9.1 HTTP(S) Binding"
+export function sectionTitle(number) {
+  const found = sections.find(s => s.number === number);
+  if(!found) {
+    throw new Error(`No spec section numbered "${number}".`);
+  }
+  return `${number}${number.includes('.') ? '' : '.'} ${found.title}`;
+}
 
 // [filename without .json, parsed JSON] for each file in a top-level folder
 function readJsonDir(dir) {
