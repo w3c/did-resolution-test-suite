@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:dns:danubetech.com",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:dns:example.com",
+      "resolutionOptions": {}
+    }
+  ]
+}

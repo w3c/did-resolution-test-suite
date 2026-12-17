@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:cid:bagaaieraoqzjgi6537vyu3h3rtetki5g4bk6stzyqplcmwpqgqxp7fewowcq",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:cid:bagaaieraoqzjgi6537vyu3h3rtetki5g4bk6stzyqplcmwpqgqxp7faaaaaa",
+      "resolutionOptions": {}
+    }
+  ]
+}

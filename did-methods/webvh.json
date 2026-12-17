@@ -1,7 +1,19 @@
 {
   "valid": [
     {
-      "did": "did:webvh:QmPEQVM1JPTyrvEgBcDXwjK4TeyLGSX1PxjgyeAisdWM1p:gist.githubusercontent.com:brianorwhatever:9c4633d18eb644f7a47f93a802691626:raw",
+      "did": "did:webvh:QmSub7xvSV76HFZnJuwk7CeqES6HkeDYZ9Gq5DpdjYDv5L:credential-ninja.github.io:fixtures:valid",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:webvh:QmTPjxae3rNPJEjNnRUFyB72WMTFMmMEmoMRqc6NjYVSsa:credential-ninja.github.io:fixtures:not-found",
+      "resolutionOptions": {}
+    }
+  ],
+  "deactivated": [
+    {
+      "did": "did:webvh:QmbDA1grHifds9yCjxu544f6VrYC7vnQ9HMGtC1ej19Wr4:credential-ninja.github.io:fixtures:deactivated",
       "resolutionOptions": {}
     }
   ]

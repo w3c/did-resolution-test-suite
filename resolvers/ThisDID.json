@@ -1,0 +1,31 @@
+{
+  "name": "ThisDID",
+  "implementation": "ThisDID Resolver",
+  "endpoint": "https://thisdid.com/1.0/identifiers",
+  "supportedDidMethods": [
+    "did:cid",
+    "did:dns",
+    "did:ebsi",
+    "did:empe",
+    "did:ens",
+    "did:ethr",
+    "did:hedera",
+    "did:iden3",
+    "did:ion",
+    "did:iota",
+    "did:jwk",
+    "did:key",
+    "did:near",
+    "did:nfd",
+    "did:oyd",
+    "did:peer",
+    "did:pkh",
+    "did:plc",
+    "did:polygonid",
+    "did:sol",
+    "did:tz",
+    "did:web",
+    "did:webvh",
+    "did:xrpl"
+  ]
+}

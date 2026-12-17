@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:iota:0x0c6e3b00bfe019452ffee1b5c7f5e6d2e09705cb6a354d22fd853450494a697c",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:iota:0x0000000000000000000000000000000000000000000000000000000000000001",
+      "resolutionOptions": {}
+    }
+  ]
+}

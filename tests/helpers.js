@@ -72,8 +72,10 @@ export const testedDidMethods = [...didMethods.keys()].filter(m =>
 // Run `check` against every test case, recording a result per DID method on
 // the mocha test (`byMethod`) for the report's DID method filter. The test
 // fails if any test case fails. `check` may return 'pending' to skip a test
-// case; if every test case is skipped, the test is skipped.
+// case; if every test case is skipped, the test is skipped. The test cases are
+// checked one after another, so the test gets mocha's timeout once for each.
 export async function forEachTestCase(context, testCases, check) {
+  context.timeout(context.timeout() * Math.max(testCases.length, 1));
   const byMethod = context.test.byMethod = {};
   const failures = [];
   for(const testCase of testCases) {
