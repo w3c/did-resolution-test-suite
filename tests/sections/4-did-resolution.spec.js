@@ -12,6 +12,7 @@ const expect = chai.expect;
 const DID_RESOLUTION_MEDIA_TYPE = 'application/did-resolution';
 // Not conformant DIDs: no method-specific id, or not a DID at all
 const UNCONFORMANT_DIDS = ['not-a-did', 'did:example'];
+const UNSUPPORTED_OPTION = 'testSuiteUnsupportedOption';
 
 describe(sectionTitle('4'), function() {
   helpers.setupMatrix.call(this, resolvers);
@@ -95,6 +96,20 @@ describe(sectionTitle('4'), function() {
           });
         });
 
+        // An option no specification defines, so no resolver supports it. The
+        // algorithm checks the options before it resolves the DID, so one
+        // test DID is enough.
+        statementTest('4.4 (3)', async function() {
+          const rv = await resolve({
+            did: validDids[0].did,
+            resolutionOptions: {[UNSUPPORTED_OPTION]: 'true'}
+          });
+          rv.ok.should.be.false;
+          const resolutionResult = await rv.json();
+          checkErrorResolutionResult(resolutionResult,
+            'https://www.w3.org/ns/did#FEATURE_NOT_SUPPORTED');
+        });
+
         // versionTime MUST be a datetime (see #did-parameters), so a
         // non-datetime value is an invalid option. A resolver that doesn't
         // support versionTime at all correctly stops earlier, at the
@@ -116,6 +131,18 @@ describe(sectionTitle('4'), function() {
 
       for(const badDid of UNCONFORMANT_DIDS) {
         const qualifier = `(input: "${badDid}")`;
+
+        // The suite supplies the input, so this checks the resolver's side:
+        // it refuses an input that is not a conformant DID, for that reason.
+        // 4.4 (1) checks the whole error result.
+        statementTest('4 (2)', async function() {
+          const url = `${endpoint}/${badDid}`;
+          const rv = await cachedFetch(url, DID_RESOLUTION_MEDIA_TYPE);
+          rv.ok.should.be.false;
+          const resolutionResult = await rv.json();
+          expect(resolutionResult.didResolutionMetadata?.error?.type,
+            'error type').to.equal('https://www.w3.org/ns/did#INVALID_DID');
+        }, {qualifier});
 
         statementTest('4.4 (1)', async function() {
           const url = `${endpoint}/${badDid}`;
