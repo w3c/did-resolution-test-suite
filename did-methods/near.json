@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:near:98793cd91a3f870fb126f66285808c7e094afcfc4eda8a970f6648cdf0dbd6de",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:near:notfound-3a7c5e19.near",
+      "resolutionOptions": {}
+    }
+  ]
+}

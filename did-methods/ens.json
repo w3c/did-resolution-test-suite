@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:ens:vitalik.eth",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:ens:notfound-3a7c5e19.eth",
+      "resolutionOptions": {}
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "valid": [
+    {
+      "did": "did:polygonid:polygon:main:2q4Q7F7tM1xpwUTgWivb6TgKX3vWirsE3mqymuYjVv",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:polygonid:polygon:main:2q4Q7F7tM1xpwUTgWivb6TgKX3vWirsE3mqymuYjVv",
+      "resolutionOptions": {
+        "state": "0000000000000000000000000000000000000000000000000000000000000001"
+      }
+    }
+  ]
+}
