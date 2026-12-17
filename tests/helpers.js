@@ -100,6 +100,43 @@ export async function forEachTestCase(context, testCases, check) {
   }
 }
 
+// Like forEachTestCase, but passes when every test case of at least one DID
+// method passes, for statements that hold if a resolver handles at least one
+// DID method. Results per DID method are still recorded for the report's DID
+// method filter, so a failing method stays visible there.
+export async function forAnyDidMethod(context, testCases, check) {
+  try {
+    await forEachTestCase(context, testCases, check);
+  } catch(e) {
+    const methods = Object.values(context.test.byMethod);
+    if(!methods.some(({state}) => state === 'passed')) {
+      throw e;
+    }
+  }
+}
+
+// Resolve each test case and pass the parsed resolution result to `check`,
+// for statements about the shape of a successful result. A deactivated DID
+// (410) counts as successful: its result carries no error. A test case whose
+// resolution failed (any other non-2xx status, or a body that is not JSON) is
+// pending: other statements report that failure. `check` may also return
+// 'pending', for example when an OPTIONAL property is absent.
+export async function forEachResult(context, testCases, resolve, check) {
+  await forEachTestCase(context, testCases, async testCase => {
+    const rv = await resolve(testCase);
+    if(!rv.ok && rv.status !== 410) {
+      return 'pending';
+    }
+    let resolutionResult;
+    try {
+      resolutionResult = await rv.json();
+    } catch {
+      return 'pending';
+    }
+    return check(resolutionResult, testCase);
+  });
+}
+
 // Add resolutionOptions as query parameters to a base URL
 export function addQueryParametersToUrl(baseUrl, parameters = {}) {
   const url = new URL(baseUrl);
