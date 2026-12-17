@@ -1,14 +1,17 @@
 import * as chai from 'chai';
-import {addQueryParametersToUrl, cachedFetch, forEachTestCase, resolvers,
-  sectionTitle, statement, statementTest, testedDidMethods}
-  from '../helpers.js';
+import {addQueryParametersToUrl, cachedFetch, forAnyDidMethod,
+  forEachTestCase, resolvers, sectionTitle, statement, statementTest,
+  testedDidMethods} from '../helpers.js';
 import {checkConformantDidDocument, checkErrorResolutionResult,
   checkSuccessfulResolutionResult} from '../assertions.js';
 import {helpers} from 'mocha-w3c-interop-reporter';
 
 // eslint-disable-next-line no-unused-vars
 const should = chai.should();
+const expect = chai.expect;
 const DID_RESOLUTION_MEDIA_TYPE = 'application/did-resolution';
+// Not conformant DIDs: no method-specific id, or not a DID at all
+const UNCONFORMANT_DIDS = ['not-a-did', 'did:example'];
 
 describe(sectionTitle('4'), function() {
   helpers.setupMatrix.call(this, resolvers);
@@ -24,8 +27,11 @@ describe(sectionTitle('4'), function() {
       beforeEach(helpers.setupRow);
 
       if(validDids.length > 0) {
+        // The statement needs one DID method: the test passes when every
+        // test DID of at least one method resolves. A failing method still
+        // shows in the report's DID method filter.
         statementTest('4 (1)', async function() {
-          await forEachTestCase(this, validDids, async testCase => {
+          await forAnyDidMethod(this, validDids, async testCase => {
             const rv = await resolve(testCase);
             rv.ok.should.be.true;
             checkSuccessfulResolutionResult(await rv.json());
@@ -37,6 +43,16 @@ describe(sectionTitle('4'), function() {
         it.skip(statement('4 (3)').text);
 
         statementTest('4 (4)', async function() {
+          // "in the case of an error in the resolution process, this MUST
+          // NOT be empty"
+          for(const badDid of UNCONFORMANT_DIDS) {
+            const url = `${endpoint}/${badDid}`;
+            const rv = await cachedFetch(url, DID_RESOLUTION_MEDIA_TYPE);
+            const resolutionResult = await rv.json();
+            expect(resolutionResult.didResolutionMetadata,
+              `didResolutionMetadata for "${badDid}"`)
+              .to.be.an('object').that.is.not.empty;
+          }
           await forEachTestCase(this, validDids, async testCase => {
             const rv = await resolve(testCase);
             rv.ok.should.be.true;
@@ -45,6 +61,8 @@ describe(sectionTitle('4'), function() {
           });
         });
 
+        // "Capable of being represented in a conformant representation" is
+        // checked by validating against tests/did-schema.json
         statementTest('4 (6)', async function() {
           await forEachTestCase(this, validDids, async testCase => {
             const rv = await resolve(testCase);
@@ -65,6 +83,8 @@ describe(sectionTitle('4'), function() {
           });
         });
 
+        // Checks that it is an object; the rules for a metadata structure
+        // are statements of their own in 6. Metadata Structure
         statementTest('4 (9)', async function() {
           await forEachTestCase(this, validDids, async testCase => {
             const rv = await resolve(testCase);
@@ -94,8 +114,7 @@ describe(sectionTitle('4'), function() {
         });
       }
 
-      const unconformantDids = ['not-a-did', 'did:example'];
-      for(const badDid of unconformantDids) {
+      for(const badDid of UNCONFORMANT_DIDS) {
         const qualifier = `(input: "${badDid}")`;
 
         statementTest('4.4 (1)', async function() {

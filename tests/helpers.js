@@ -100,6 +100,21 @@ export async function forEachTestCase(context, testCases, check) {
   }
 }
 
+// Like forEachTestCase, but passes when every test case of at least one DID
+// method passes, for statements that hold if a resolver handles at least one
+// DID method. Results per DID method are still recorded for the report's DID
+// method filter, so a failing method stays visible there.
+export async function forAnyDidMethod(context, testCases, check) {
+  try {
+    await forEachTestCase(context, testCases, check);
+  } catch(e) {
+    const methods = Object.values(context.test.byMethod);
+    if(!methods.some(({state}) => state === 'passed')) {
+      throw e;
+    }
+  }
+}
+
 // Add resolutionOptions as query parameters to a base URL
 export function addQueryParametersToUrl(baseUrl, parameters = {}) {
   const url = new URL(baseUrl);
