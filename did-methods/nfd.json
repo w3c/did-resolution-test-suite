@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:nfd:nfdomains.algo",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:nfd:notfound3a7c5e19.algo",
+      "resolutionOptions": {}
+    }
+  ]
+}

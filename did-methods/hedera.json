@@ -1,0 +1,14 @@
+{
+  "valid": [
+    {
+      "did": "did:hedera:testnet:zHirM7oP62rzBmw4oSbWZTSeTLzb9zrDTfQa1cdMBWCPp_0.0.7280148",
+      "resolutionOptions": {}
+    }
+  ],
+  "notFound": [
+    {
+      "did": "did:hedera:testnet:zHirM7oP62rzBmw4oSbWZTSeTLzb9zrDTfQa1cdMBWCPp_0.0.999999999",
+      "resolutionOptions": {}
+    }
+  ]
+}

@@ -102,8 +102,10 @@ export function skipWith(context, reason) {
 // the mocha test (`byMethod`) for the report's DID method filter. The test
 // fails if any test case fails. `check` may return pending(reason) (or
 // 'pending') to skip a test case; if every test case is skipped, the test is
-// skipped, and the report shows each test case's reason.
+// skipped, and the report shows each test case's reason. The test cases are
+// checked one after another, so the test gets mocha's timeout once for each.
 export async function forEachTestCase(context, testCases, check) {
+  context.timeout(context.timeout() * Math.max(testCases.length, 1));
   const byMethod = context.test.byMethod = {};
   const failures = [];
   // reasons for skipped test cases, per DID method
