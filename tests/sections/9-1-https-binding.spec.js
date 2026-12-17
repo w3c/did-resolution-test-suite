@@ -1,7 +1,7 @@
 import * as chai from 'chai';
 import {addQueryParametersToUrl, cachedFetch, forAnyDidMethod,
-  forEachTestCase, resolvers, sectionTitle, statementTest, testedDidMethods}
-  from '../helpers.js';
+  forEachTestCase, resolvers, sectionTitle, statement, statementTest,
+  testedDidMethods} from '../helpers.js';
 import {checkSuccessfulResolutionResult} from '../assertions.js';
 import {helpers} from 'mocha-w3c-interop-reporter';
 
@@ -135,6 +135,37 @@ describe(sectionTitle('9.1'), function() {
             body.should.have.property('id', testCase.did);
           });
         });
+
+        // 9.1 (9)-(11) cover a request for only the DID document. Like
+        // 9.1 (12), these request application/did, and a 406 (not supported)
+        // leaves the test case pending.
+        statementTest('9.1 (9)', async function() {
+          await forEachTestCase(this, validDids, async testCase => {
+            const rv = await resolve(testCase, 'application/did');
+            if(rv.status === 406) {
+              return 'pending';
+            }
+            rv.status.should.equal(200);
+          });
+        });
+
+        statementTest('9.1 (10)', async function() {
+          await forEachTestCase(this, validDids, async testCase => {
+            const rv = await resolve(testCase, 'application/did');
+            if(!rv.ok) {
+              // not a successful response; 9.1 (9) reports the status
+              return 'pending';
+            }
+            expect(rv.headers.get('Content-Type'), 'Content-Type header')
+              .to.be.a('string').that.is.not.empty;
+          });
+        });
+
+        // The header must equal contentType in the same resolution's
+        // metadata, but a response with only the DID document carries no
+        // metadata, and a second request for the full result need not use
+        // the same representation. Not testable from outside the resolver.
+        it.skip(statement('9.1 (11)').text);
 
         // 9.1 (4) binds the client: it MUST URL-encode the DID when it sends
         // resolution options other than accept. The suite is the client, so

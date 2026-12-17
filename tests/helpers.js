@@ -118,7 +118,7 @@ export async function forAnyDidMethod(context, testCases, check) {
 // (410) counts as successful: its result carries no error. A test case whose
 // resolution failed (any other non-2xx status, or a body that is not JSON) is
 // pending: other statements report that failure. `check` may also return
-// 'pending'.
+// 'pending', for example when an OPTIONAL property is absent.
 export async function forEachResult(context, testCases, resolve, check) {
   await forEachTestCase(context, testCases, async testCase => {
     const rv = await resolve(testCase);
