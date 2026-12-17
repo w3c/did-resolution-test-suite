@@ -113,6 +113,28 @@ export async function forAnyDidMethod(context, testCases, check) {
   }
 }
 
+// Resolve each test case and pass the parsed resolution result to `check`,
+// for statements about the shape of a successful result. A deactivated DID
+// (410) counts as successful: its result carries no error. A test case whose
+// resolution failed (any other non-2xx status, or a body that is not JSON) is
+// pending: other statements report that failure. `check` may also return
+// 'pending'.
+export async function forEachResult(context, testCases, resolve, check) {
+  await forEachTestCase(context, testCases, async testCase => {
+    const rv = await resolve(testCase);
+    if(!rv.ok && rv.status !== 410) {
+      return 'pending';
+    }
+    let resolutionResult;
+    try {
+      resolutionResult = await rv.json();
+    } catch {
+      return 'pending';
+    }
+    return check(resolutionResult, testCase);
+  });
+}
+
 // Add resolutionOptions as query parameters to a base URL
 export function addQueryParametersToUrl(baseUrl, parameters = {}) {
   const url = new URL(baseUrl);

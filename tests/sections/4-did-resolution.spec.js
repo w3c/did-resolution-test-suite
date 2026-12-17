@@ -1,7 +1,7 @@
 import * as chai from 'chai';
 import {addQueryParametersToUrl, cachedFetch, forAnyDidMethod,
-  forEachTestCase, resolvers, sectionTitle, statement, statementTest,
-  testedDidMethods} from '../helpers.js';
+  forEachResult, forEachTestCase, resolvers, sectionTitle, statement,
+  statementTest, testedDidMethods} from '../helpers.js';
 import {checkConformantDidDocument, checkErrorResolutionResult,
   checkSuccessfulResolutionResult} from '../assertions.js';
 import {helpers} from 'mocha-w3c-interop-reporter';
@@ -181,6 +181,18 @@ describe(sectionTitle('4'), function() {
           });
         });
       }
+
+      // "This result" is the output DID document; checked like 4 (6),
+      // against tests/did-schema.json. A failed resolution, or a result
+      // without a DID document, is pending; 4 (6) reports those.
+      statementTest('4.4 (5)', async function() {
+        await forEachResult(this, validDids, resolve, ({didDocument}) => {
+          if(!didDocument) {
+            return 'pending';
+          }
+          checkConformantDidDocument(didDocument);
+        });
+      });
     });
   }
 });
