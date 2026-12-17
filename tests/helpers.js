@@ -69,19 +69,54 @@ export const resolvers = new Map(readJsonDir('resolvers').map(([, r]) => {
 export const testedDidMethods = [...didMethods.keys()].filter(m =>
   [...resolvers.values()].some(r => r.supportedDidMethods.includes(m)));
 
+// A skipped test case, with the reason the report shows for it. Return it
+// from a `check` (see forEachTestCase) instead of 'pending'.
+class Pending {
+  constructor(reason) {
+    this.reason = reason;
+  }
+}
+export function pending(reason) {
+  return new Pending(reason);
+}
+
+// The reason a `check` result skips its test case, or undefined if it does
+// not skip it. A plain 'pending' gives the reporter's default text. Checks
+// can return anything, such as a chai assertion, which throws on reading an
+// unknown property, so this only uses instanceof.
+export function skipReason(outcome) {
+  if(outcome === 'pending') {
+    return 'Test skipped.';
+  }
+  return outcome instanceof Pending ? outcome.reason : undefined;
+}
+
+// Skip the test, showing `reason` in its report cell
+export function skipWith(context, reason) {
+  // read by the reporter for a skipped cell (makeRows in lib/handlers.js)
+  context.test.cell.skipMessage = reason;
+  context.skip();
+}
+
 // Run `check` against every test case, recording a result per DID method on
 // the mocha test (`byMethod`) for the report's DID method filter. The test
-// fails if any test case fails. `check` may return 'pending' to skip a test
-// case; if every test case is skipped, the test is skipped. The test cases are
+// fails if any test case fails. `check` may return pending(reason) (or
+// 'pending') to skip a test case; if every test case is skipped, the test is
+// skipped, and the report shows each test case's reason. The test cases are
 // checked one after another, so the test gets mocha's timeout once for each.
 export async function forEachTestCase(context, testCases, check) {
   context.timeout(context.timeout() * Math.max(testCases.length, 1));
   const byMethod = context.test.byMethod = {};
   const failures = [];
+  // reasons for skipped test cases, per DID method
+  const skipped = {};
   for(const testCase of testCases) {
     const result = byMethod[testCase.method] ??= {state: 'pending'};
     try {
-      if(await check(testCase) !== 'pending' && result.state === 'pending') {
+      const reason = skipReason(await check(testCase));
+      if(reason !== undefined) {
+        (skipped[testCase.method] ??= []).push(`${testCase.did}: ${reason}`);
+      } else if(result.state === 'pending') {
         result.state = 'passed';
       }
     } catch(e) {
@@ -92,12 +127,59 @@ export async function forEachTestCase(context, testCases, check) {
       failures.push(message);
     }
   }
+  // a DID method whose test cases were all skipped shows why in the filter
+  for(const [method, result] of Object.entries(byMethod)) {
+    if(result.state === 'pending') {
+      result.err = {message: skipped[method].join('; ')};
+    }
+  }
   if(failures.length > 0) {
     throw new Error(failures.join('\n'));
   }
-  if(Object.values(byMethod).every(({state}) => state === 'pending')) {
-    context.skip();
+  const results = Object.values(byMethod);
+  if(results.length === 0) {
+    skipWith(context, 'No test DIDs for this test.');
   }
+  if(results.every(({state}) => state === 'pending')) {
+    skipWith(context, Object.values(skipped).flat().join('; '));
+  }
+}
+
+// Like forEachTestCase, but passes when every test case of at least one DID
+// method passes, for statements that hold if a resolver handles at least one
+// DID method. Results per DID method are still recorded for the report's DID
+// method filter, so a failing method stays visible there.
+export async function forAnyDidMethod(context, testCases, check) {
+  try {
+    await forEachTestCase(context, testCases, check);
+  } catch(e) {
+    const methods = Object.values(context.test.byMethod);
+    if(!methods.some(({state}) => state === 'passed')) {
+      throw e;
+    }
+  }
+}
+
+// Resolve each test case and pass the parsed resolution result to `check`,
+// for statements about the shape of a successful result. A deactivated DID
+// (410) counts as successful: its result carries no error. A test case whose
+// resolution failed (any other non-2xx status, or a body that is not JSON) is
+// pending: other statements report that failure. `check` may also return
+// pending(reason).
+export async function forEachResult(context, testCases, resolve, check) {
+  await forEachTestCase(context, testCases, async testCase => {
+    const rv = await resolve(testCase);
+    if(!rv.ok && rv.status !== 410) {
+      return pending(`resolution failed (HTTP ${rv.status})`);
+    }
+    let resolutionResult;
+    try {
+      resolutionResult = await rv.json();
+    } catch {
+      return pending('response body is not JSON');
+    }
+    return check(resolutionResult, testCase);
+  });
 }
 
 // Add resolutionOptions as query parameters to a base URL

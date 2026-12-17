@@ -45,3 +45,27 @@ export function checkConformantDidDocument(didDocument) {
   expect(isValid, 'didDocument does not conform to the DID document ' +
     'schema: ' + ajv.errorsText(validateDidDocument.errors)).to.be.true;
 }
+
+// A map in a parsed JSON body: an object that is not an array or null
+export function isMap(value) {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+// Every value in a metadata structure, nested ones included, with the key
+// it sits under. 6. Metadata Structure applies its rules to all of them.
+export function* metadataEntries(structure, path = '') {
+  for(const [key, value] of Object.entries(structure)) {
+    const at = path ? `${path}.${key}` : key;
+    yield {key, value, path: at};
+    if(isMap(value)) {
+      yield* metadataEntries(value, at);
+    } else if(Array.isArray(value)) {
+      for(const [i, item] of value.entries()) {
+        yield {key: String(i), value: item, path: `${at}[${i}]`};
+        if(isMap(item)) {
+          yield* metadataEntries(item, `${at}[${i}]`);
+        }
+      }
+    }
+  }
+}
