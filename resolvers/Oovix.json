@@ -1,0 +1,9 @@
+{
+  "name": "Oovix Inc.",
+  "implementation": "Oovix DID Resolver",
+  "endpoint": "https://oovix-did-resolver.pages.dev/1.0/identifiers",
+  "supportedDidMethods": [
+    "did:ethr",
+    "did:key"
+  ]
+}
